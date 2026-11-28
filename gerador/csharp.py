@@ -41,7 +41,9 @@ CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
 
 
 def _limpo(t):
-    return re.sub(r"<[^>]+>", "", str(t)).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+    """Tira marcação (*destaque* e tags) para comparar com a saída real do programa."""
+    t = re.sub(r"\*([^*]+)\*", r"\1", str(t))
+    return re.sub(r"<[^>]+>", "", t).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
 
 
 def programa_padrao(ficha):
