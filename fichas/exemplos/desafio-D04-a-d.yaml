@@ -1,0 +1,34 @@
+# Exemplo do formato A–D com o D04.
+tipo: desafio
+formato: a-d
+numero: 9
+saida: fichas/exemplos/saida/desafio-D04
+sub: "Três usuários, dois ativos. Quantos o código encontra?"
+codigo: |
+  string[] s = { "Ativo", "inativo", "ATIVO" };
+  Console.WriteLine(s.Count(x => x == "ativo"));
+opcoes: {A: "0", B: "1", C: "2", D: "3"}
+csharp:
+  saida: "0"
+alt: >-
+  Trecho de C# com um array de três textos ("Ativo", "inativo" e "ATIVO") que conta
+  quantos são iguais a "ativo". Abaixo, as alternativas A) 0, B) 1, C) 2 e D) 3.
+instagram: |
+  Três usuários, dois ativos. Quantos o código encontra?
+
+  A) 0
+  B) 1
+  C) 2
+  D) 3
+
+  Comenta só a letra. Na quarta eu explico.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Três usuários cadastrados, dois ativos. Quantos esse código encontra?
+
+  Parece trivial, e é por isso que esse tipo de comparação chega em produção sem ninguém olhar duas vezes.
+
+  A, B, C ou D? Responde nos comentários.
+
+  #dotnet #csharp #backend

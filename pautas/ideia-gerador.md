@@ -72,6 +72,38 @@ moldes.
   caminhos: o escritório roda na máquina do Matheus, ou um GitHub Actions com `setup-dotnet`
   roda a checagem em cada PR de semana e comenta o resultado, sem depender de ninguém.
 
+## Protótipo (28/11, neste PR)
+Pedido pelo Matheus para avaliar na segunda, 30/11. Não muda nada na produção: a tarefa de
+domingo continua com os modelos HTML até ele aprovar.
+
+- `gerador/`: `python3 -m gerador <ficha.yaml> [--previa]`. Tipos: desafio de segunda
+  (A–D, Parece certo, PR, Qual você usaria?), resposta de quarta em imagem e Reels
+  "cronômetro do bug" (Instagram e LinkedIn, com som). Guia em `gerador/README.md`.
+- `fichas/exemplos/`: seis fichas, com o resultado em `fichas/exemplos/saida/`. A ficha do
+  D01 (desafio e Reels) é a mesma pauta da semana 2: dá para comparar com o que a tarefa de
+  domingo fizer à mão.
+- `.github/workflows/conferir-csharp.yml`: em todo PR que mexe em `fichas/` ou `gerador/`, o
+  GitHub compila e roda o C# de cada ficha (.NET 8, cultura pt-BR) e confere a saída ou a
+  exceção esperada. Substitui o pedido de conferência ao escritório a cada lote.
+
+**Quanto economiza (estimativa, semana com desafio e Reels):**
+
+| | Hoje | Com ficha |
+|---|---|---|
+| Escrever o desafio | HTML + texto, ~3,6 KB | ficha de ~1,2 KB |
+| Escrever o Reels | bloco do modelo + texto, ~3,0 KB | ficha de ~1,5 KB |
+| Conferir as imagens | ~10 leituras de imagem cheia (~1.500 tokens cada) | 2 prévias pequenas (~300 e ~860 tokens) |
+| Total aproximado | ~17 mil tokens, mais releituras quando algo sai errado | ~2 mil tokens |
+
+A maior economia vem de conferir uma prévia pequena em vez de várias imagens cheias. Quando
+o carrossel de sexta entrar no gerador (hoje são 5 HTMLs, ~25 KB), a economia da semana
+cresce mais.
+
+**Como a tarefa de domingo mudaria (só depois do ok):** para segunda e quarta, ela escreve
+as fichas em `fichas/AAAA-MM/`, roda com `--previa`, olha só a prévia, gera as peças e abre
+o PR; o GitHub confere o C# no próprio PR. Sexta continua pelos modelos até o carrossel
+entrar no gerador.
+
 ## Próximo passo, se o Matheus aprovar
 Começar pelo formato que mais se repete (o desafio de segunda), com uma ficha e a checagem
 do código, e manter os modelos HTML atuais como estão até o gerador cobrir cada formato.

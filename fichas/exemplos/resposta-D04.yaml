@@ -1,0 +1,35 @@
+# Exemplo da resposta de quarta em imagem, com o D04.
+tipo: resposta
+numero: 9
+saida: fichas/exemplos/saida/resposta-D04
+resposta: "A) 0"
+sub: "Comparar texto com `==` diferencia maiúsculas. Nenhum item é exatamente \"ativo\"."
+codigo: |
+  string[] s = { "Ativo", "inativo", "ATIVO" };
+  Console.WriteLine(s.Count(x => x == "ativo"));
+destacar: [2]
+notas:
+  2: "↑ \"Ativo\" e \"ATIVO\" não contam"
+final:
+  - "Para ignorar maiúsculas: `StringComparison.OrdinalIgnoreCase`, que conta *2*."
+  - "Melhor ainda: status vira `enum`, não texto."
+csharp:
+  saida: "0"
+alt: >-
+  Resposta A) 0. O trecho de C# com a comparação x == "ativo" aparece destacado, com a
+  nota de que "Ativo" e "ATIVO" não contam; abaixo, a correção com
+  StringComparison.OrdinalIgnoreCase, que conta 2.
+instagram: |
+  Resposta: A) 0.
+
+  O == compara texto exatamente, maiúscula por maiúscula. "Ativo" e "ATIVO" não são "ativo".
+
+  #dotnet #csharp #backend
+linkedin: |
+  Resposta do desafio: A) 0.
+
+  Comparação de texto com == diferencia maiúsculas. Com StringComparison.OrdinalIgnoreCase, o resultado vira 2 ("inativo" continua fora).
+
+  Se o campo representa um estado, a melhor correção é tirar o texto da jogada: um enum.
+
+  #dotnet #csharp #backend
