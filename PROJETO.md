@@ -105,3 +105,6 @@ em até 30 dias, com o mínimo de trabalho manual.
 - 2026-11-26: Reels "cronômetro do bug" aprovado (sem voz, com efeitos sonoros
   sintetizados): quarta das semanas pares, a partir da semana 2. Modelo e scripts em
   `posts/modelos/reels-cronometro.*`, `scripts/filmar_reels.py` e `scripts/som_reels.py`.
+- 2026-11-29: semana 2 em rascunho no Buffer (Instagram e LinkedIn): desafio D01 no formato
+  "Parece certo" na segunda, primeiro Reels "cronômetro do bug" na quarta e carrossel de
+  venda V01 na sexta.
