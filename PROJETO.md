@@ -29,6 +29,10 @@ em até 30 dias, com o mínimo de trabalho manual.
   Matheus (perfil Matheus F. Machado), com o mesmo fluxo de rascunho e "aprovo";
   sobra 1 canal livre.
   MCP: https://mcp.buffer.com/mcp
+- Produção dos posts: fichas YAML em `fichas/AAAA-MM/semana-NN/` montadas pelo gerador
+  (`python3 -m gerador semana <pasta>`, guia em `gerador/README.md`), aprovado em 30/11
+  para a produção a partir da semana 3. Os modelos HTML de `posts/modelos/` ficam como
+  reserva. O C# de cada ficha é conferido pelo GitHub Actions no PR da semana.
 - Imagens: PNG 1080x1350 (e Reels MP4 1080x1920) neste repositório (público). O Buffer
   recebe o link raw fixado no commit:
   `https://raw.githubusercontent.com/Machado-code/backend-sem-atalhos-posts/<sha>/<caminho>`
@@ -111,3 +115,7 @@ em até 30 dias, com o mínimo de trabalho manual.
 - 2026-11-29: semana 2 em rascunho no Buffer (Instagram e LinkedIn): desafio D01 no formato
   "Parece certo" na segunda, primeiro Reels "cronômetro do bug" na quarta e carrossel de
   venda V01 na sexta. Agendada em 30/11, depois do "aprovo" do Matheus.
+- 2026-11-30: gerador por ficha aprovado (PR #19) e ampliado para todos os formatos
+  (desafio, resposta, Reels, carrosséis de sexta, venda, humor, Bug real, Dev Raiz
+  responde); a tarefa de domingo passa a usá-lo a partir da semana 3. Automação com o
+  escritório em pausa: pedidos ao escritório passam pelo Matheus.

@@ -1,5 +1,7 @@
 # Semana 2, quarta (02/12): resposta do D01 no Reels "cronômetro do bug".
 tipo: reels-cronometro
+data: 2026-12-02
+semana: 2
 saida: fichas/exemplos/saida/resposta-02
 codigo: |
   int aprovados = 18;

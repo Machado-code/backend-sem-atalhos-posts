@@ -1,0 +1,32 @@
+# Quadro "Humor leve" (refeito pelo gerador a partir do modelo).
+tipo: carrossel
+formato: humor-leve
+saida: fichas/exemplos/saida/humor-leve
+slides:
+  - titulo: "O histórico do git numa sexta às 17h:"
+    blocos:
+      - codigo: |
+          $ git log --oneline
+          a1f3c2e corrige validação do CPF
+          b7d9e01 corrige a correção
+          c44f8a2 agora vai
+          d02b6f3 agora vai mesmo
+          e9a1c77 Revert "agora vai mesmo"
+          f3c5d10 ok
+        escuro: true
+        tamanho: 30
+        circular: [7]
+      - destaque: "Segunda-feira, no code review:\n*\"Pode explicar o commit ok?\"*"
+    alt: "Um terminal com git log --oneline mostrando commits de sexta à tarde: corrige validação do CPF, corrige a correção, agora vai, agora vai mesmo, um revert e por fim um commit chamado \"ok\", circulado em vermelho. Abaixo: \"Segunda-feira, no code review: Pode explicar o commit ok?\""
+instagram: |
+  Todo dev já teve uma sexta assim. 😅
+
+  Qual foi a mensagem de commit mais sincera que você já escreveu?
+
+  #dotnet #git #backend
+linkedin: |
+  Sexta, 17h, e o histórico do git conta a história inteira.
+
+  Qual foi a mensagem de commit mais sincera que você já viu num code review?
+
+  #git #backend #dotnet

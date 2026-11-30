@@ -1,0 +1,96 @@
+# Sexta: dica em carrossel, formato Anatomia (T01, refeito pelo gerador).
+tipo: carrossel
+formato: anatomia
+saida: fichas/exemplos/saida/dica-T01
+slides:
+  - titulo: "Leia um stack trace em 30 segundos"
+    sub: "Parece um muro de texto. São só 4 partes."
+    blocos:
+      - codigo: |
+          DbUpdateException: An error occurred
+            while saving the entity changes.
+           ---> PostgresException: 23505: duplicate
+                key value violates unique constraint
+                "IX_Clientes_Email"
+             at Npgsql.Internal.NpgsqlConnector.Read…
+             at Microsoft.EntityFrameworkCore.Update…
+             at Loja.Api.ClienteService.CriarAsync(…)
+                in ClienteService.cs:line 42
+             at Loja.Api.ClientesController.Post(…)
+        tamanho: 24
+      - pequena: "Nomes encurtados para caber na tela."
+    alt: "Slide 1 de 5: \"Leia um stack trace em 30 segundos. Parece um muro de texto. São só 4 partes.\" Um stack trace de exemplo: DbUpdateException com uma PostgresException interna de chave duplicada em IX_Clientes_Email, passando por Npgsql, EF Core e ClienteService.cs, linha 42."
+  - num: "1 e 2."
+    titulo: "O tipo e a mensagem"
+    sub: "A primeira linha já diz o que deu errado."
+    blocos:
+      - codigo: |
+          DbUpdateException: An error occurred
+            while saving the entity changes.
+        destacar: [1]
+      - nota: "↑ amarelo: o tipo, a categoria do erro.\n↑ o resto da linha: a mensagem, o detalhe."
+      - rotulo: "Tipos que aparecem muito"
+      - tabela:
+          - [NullReferenceException, algo era null]
+          - [KeyNotFoundException, a chave não existe]
+          - [FormatException, texto que não virou número]
+          - [DbUpdateException, o banco recusou a gravação]
+        colado: true
+    alt: "Slide 2 de 5: \"1 e 2. O tipo e a mensagem.\" A primeira linha do stack trace destacada: o tipo é a categoria do erro e o resto é a mensagem. Abaixo, tipos comuns: NullReferenceException, KeyNotFoundException, FormatException e DbUpdateException."
+  - num: "3."
+    titulo: "A primeira linha do SEU projeto"
+    blocos:
+      - codigo: |
+          at Npgsql.Internal.NpgsqlConnector.Read…
+          at Microsoft.EntityFrameworkCore.Update…
+          at Loja.Api.ClienteService.CriarAsync(…)
+             in ClienteService.cs:line 42
+          at Loja.Api.ClientesController.Post(…)
+        apagar: [1, 2, 5]
+        circular: [3, 4]
+      - nota: "↑ comece aqui: ClienteService.cs, linha 42."
+      - texto:
+          - "As de cima mostram onde estourou, quase sempre dentro do .NET ou de uma biblioteca."
+          - "Desça até o primeiro nome do seu projeto: ali está a chamada que você controla. *Arquivo e linha.*"
+    alt: "Slide 3 de 5: \"3. A primeira linha do SEU projeto.\" As linhas do .NET e das bibliotecas aparecem apagadas e a linha de ClienteService.cs, linha 42, aparece circulada em vermelho, com a nota \"comece aqui\"."
+  - num: "4."
+    titulo: "O que vem depois do último --->"
+    blocos:
+      - codigo: |
+          DbUpdateException: An error occurred…
+           ---> PostgresException: 23505:
+                duplicate key value violates unique
+                constraint "IX_Clientes_Email"
+        apagar: [1]
+        destacar: [2, 3, 4]
+      - texto:
+          - "A exceção de fora só diz que falhou ao salvar. A causa real vem depois do último `--->`: *um e-mail repetido*, barrado pelo índice único do banco."
+          - "No log, grave a exceção inteira, não só `ex.Message`."
+    alt: "Slide 4 de 5: \"4. O que vem depois do último --->.\" A exceção externa aparece apagada e a interna destacada: PostgresException 23505, chave duplicada em IX_Clientes_Email. A causa real é um e-mail repetido; no log, grave a exceção inteira."
+  - titulo: "Em 30 segundos:"
+    blocos:
+      - lista:
+          - {titulo: Tipo, texto: a categoria do erro}
+          - {titulo: Mensagem, texto: o detalhe do que falhou}
+          - {titulo: Seu projeto, texto: "a primeira linha dele: arquivo e linha"}
+          - {titulo: "Último --->", texto: "a causa real, quando existe"}
+      - texto: "Só depois disso vale pesquisar, *já sabendo o que perguntar.*"
+      - nota: "Salve para o próximo erro."
+    alt: "Slide 5 de 5: \"Em 30 segundos\": 1, tipo; 2, mensagem; 3, seu projeto (arquivo e linha); 4, último --->, a causa real. Só depois disso vale pesquisar, já sabendo o que perguntar."
+instagram: |
+  Stack trace parece um muro de texto, mas dá para ler em 30 segundos. São 4 partes:
+
+  1. O tipo da exceção
+  2. A mensagem
+  3. A primeira linha do SEU projeto (arquivo e linha)
+  4. O que vem depois do último --->
+
+  Arrasta para o lado que eu mostro cada uma. Salva para usar no próximo erro.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Quando um erro aparece, a reação comum é copiar o stack trace inteiro e colar numa busca. Dá para ser bem mais rápido.
+
+  Um stack trace tem 4 partes que importam: o tipo, a mensagem, a primeira linha do seu projeto e o que vem depois do último --->. No documento, uma por página.
+
+  #dotnet #csharp #backend

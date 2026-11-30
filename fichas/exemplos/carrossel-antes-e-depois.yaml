@@ -1,0 +1,47 @@
+# Sexta: dica em carrossel, formato Antes e depois.
+tipo: carrossel
+data: 2026-12-04
+semana: 2
+formato: antes-e-depois
+saida: fichas/exemplos/saida/antes-e-depois
+slides:
+  - titulo: "Concatenar texto num laço"
+    sub: "O jeito comum e o jeito certo."
+    blocos:
+      - colunas:
+          - titulo: antes
+            vermelha: true
+            codigo: |
+              var s = "";
+              foreach (var n in nomes)
+                  s += n + ", ";
+            linhas: ["Cria uma string nova a cada volta."]
+          - titulo: depois
+            codigo: |
+              var s = string.Join(
+                  ", ", nomes);
+            linhas: ["Uma passada só, sem a vírgula sobrando no fim."]
+    alt: "Slide 1 de 2: \"Concatenar texto num laço.\" Antes: um foreach somando nome e vírgula numa string, que cria uma string nova a cada volta. Depois: string.Join com vírgula, numa passada só e sem a vírgula sobrando no fim."
+  - titulo: "E quando precisa de laço?"
+    blocos:
+      - codigo: |
+          var sb = new StringBuilder();
+          foreach (var n in nomes)
+              sb.Append(n).Append(", ");
+          var s = sb.ToString();
+        destacar: [1]
+      - texto: "Com regra no meio, use `StringBuilder`: ele cresce no mesmo lugar, sem copiar tudo de novo a cada volta."
+      - nota: "Salve para o próximo relatório."
+    alt: "Slide 2 de 2: \"E quando precisa de laço?\" Um StringBuilder recebendo cada nome com Append e virando texto no fim com ToString; ele cresce no mesmo lugar, sem copiar tudo a cada volta."
+instagram: |
+  Somar texto dentro de um foreach funciona, mas cria uma string nova a cada volta.
+
+  Arrasta para ver o jeito certo, e quando usar cada um.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Concatenar texto num laço funciona e passa no review. Em listas grandes, vira um problema de memória e tempo.
+
+  No documento, o antes e depois, e quando faz sentido usar StringBuilder.
+
+  #dotnet #csharp #backend

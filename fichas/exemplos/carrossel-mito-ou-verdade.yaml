@@ -1,0 +1,30 @@
+# Sexta: dica em carrossel, formato Mito ou verdade (afirmação, depois veredito).
+tipo: carrossel
+formato: mito-ou-verdade
+saida: fichas/exemplos/saida/mito-ou-verdade
+slides:
+  - titulo: "Mito ou verdade?"
+    blocos:
+      - destaque: "\"`async` deixa o código mais rápido.\""
+        tamanho: 60
+      - nota: "Pense antes de arrastar."
+    alt: "Slide 1 de 2: \"Mito ou verdade? async deixa o código mais rápido.\""
+  - titulo: "!Mito.!"
+    blocos:
+      - texto:
+          - "`async` não acelera nada sozinho. Ele *libera a thread* enquanto espera banco, rede ou disco."
+          - "Numa API, isso significa atender mais requisições ao mesmo tempo. A requisição em si continua levando o mesmo tempo."
+      - nota: "Mais vazão, não mais velocidade."
+    alt: "Slide 2 de 2: \"Mito.\" async não acelera o código: ele libera a thread enquanto espera banco, rede ou disco, e numa API isso permite atender mais requisições ao mesmo tempo; mais vazão, não mais velocidade."
+instagram: |
+  "async deixa o código mais rápido." Mito ou verdade?
+
+  Responde antes de arrastar. 👇
+
+  #dotnet #csharp #backend
+linkedin: |
+  "async deixa o código mais rápido." Mito ou verdade?
+
+  É uma das confusões mais comuns em entrevista técnica de .NET. A resposta está na segunda página.
+
+  #dotnet #csharp #backend

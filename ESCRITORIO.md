@@ -1,5 +1,12 @@
 # Escritório: papel e regras
 
+> **Em pausa desde 30/11/2026.** A automação entre o claude.ai e o escritório está parada:
+> o claude.ai não deixa pedidos em `inbox/` esperando resposta automática, e a tarefa
+> "Revisar PRs do escritório" está desligada. Quando o claude.ai precisar que o escritório
+> analise ou crie algo, ele avisa o Matheus no chat, que repassa. A conferência do C# dos
+> desafios não depende mais do escritório: roda no GitHub Actions em cada PR
+> (`.github/workflows/conferir-csharp.yml`). O resto deste guia vale quando a pausa acabar.
+
 Guia para o escritório (Claude Code no VS Code do Matheus) trabalhar neste repositório
 junto com o Claude do claude.ai. Leia também o `PROJETO.md`, que é a memória do projeto.
 
