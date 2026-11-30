@@ -107,4 +107,4 @@ em até 30 dias, com o mínimo de trabalho manual.
   `posts/modelos/reels-cronometro.*`, `scripts/filmar_reels.py` e `scripts/som_reels.py`.
 - 2026-11-29: semana 2 em rascunho no Buffer (Instagram e LinkedIn): desafio D01 no formato
   "Parece certo" na segunda, primeiro Reels "cronômetro do bug" na quarta e carrossel de
-  venda V01 na sexta.
+  venda V01 na sexta. Agendada em 30/11, depois do "aprovo" do Matheus.
