@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    background-color: #F5F7F6;
+    background-image:
+      linear-gradient(#DDE6EE 2px, transparent 2px),
+      linear-gradient(90deg, #DDE6EE 2px, transparent 2px);
+    background-size: 54px 54px;
+    color: #16233F; font-family: "DejaVu Serif", Georgia, serif;
+    padding: 80px 84px 72px; display: flex; flex-direction: column;
+  }
+  .topo { display: flex; justify-content: space-between; align-items: baseline;
+          font-family: "DejaVu Sans Mono", monospace; font-size: 30px; }
+  .marca { font-weight: 700; }
+  .marca span { color: #D7263D; }
+  .quadro { color: #4A5876; font-size: 26px; }
+  h1 { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: 64px;
+       line-height: 1.12; letter-spacing: -2px; margin-top: 64px; }
+  h1 span { background: linear-gradient(transparent 55%, #FFE066 55%, #FFE066 92%, transparent 92%); padding: 0 4px; }
+  .sub { font-size: 38px; color: #4A5876; margin-top: 22px; }
+  .folha {
+    margin-top: 48px; background: #FFFFFF; border: 3px solid #16233F; border-radius: 12px;
+    overflow: hidden;
+  }
+  .aba { height: 64px; border-bottom: 3px solid #16233F; display: flex; align-items: center;
+         gap: 18px; padding: 0 32px; font-family: "DejaVu Sans Mono", monospace; font-size: 26px; }
+  .aba b { font-weight: 700; }
+  .aba span { color: #4A5876; }
+  .aba .ok { margin-left: auto; color: #2F7A3B; font-weight: 700; }
+  pre { padding: 30px 40px 34px; font-family: "DejaVu Sans Mono", monospace; font-size: 33px;
+        line-height: 1.7; white-space: pre; }
+  .k { color: #7A3E9D; } .t { color: #1F6F8B; } .n { color: #B5530A; } .s { color: #2F7A3B; }
+  .pista { margin-top: 40px; display: flex; gap: 22px; }
+  .pista div { flex: 1; background: #FFFFFF; border: 3px solid #16233F; border-radius: 12px;
+               padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-size: 29px; }
+  .pista b { color: #D7263D; }
+  .nota { margin-top: 38px; font-style: italic; color: #D7263D; font-size: 35px; line-height: 1.35; }
+  .rodape { margin-top: auto; font-family: "DejaVu Sans Mono", monospace; font-size: 28px;
+            color: #4A5876; display: flex; justify-content: space-between; }
+  .rodape b { color: #16233F; }
+</style>
+</head>
+<body>
+  <div class="topo">
+    <div class="marca">sem<span>/</span>atalhos</div>
+    <div class="quadro">desafio da semana #2</div>
+  </div>
+
+  <h1>Compila, roda e <span>parece certo</span>.</h1>
+  <p class="sub">O que está errado aqui?</p>
+
+  <div class="folha">
+    <div class="aba"><b>Program.cs</b><span>relatório da turma</span><span class="ok">0 erros · 0 avisos</span></div>
+<pre><span class="k">int</span> aprovados = <span class="n">18</span>;
+<span class="k">int</span> inscritos = <span class="n">25</span>;
+<span class="k">double</span> percentual =
+    aprovados / inscritos * <span class="n">100</span>;
+
+<span class="t">Console</span>.<span class="t">WriteLine</span>(
+    <span class="s">$"Aprovação: {percentual}%"</span>);</pre>
+  </div>
+
+  <div class="pista">
+    <div><b>✓</b> compila</div>
+    <div><b>✓</b> roda</div>
+    <div><b>✓</b> sem exceção</div>
+  </div>
+
+  <p class="nota">Sem rodar: aponte o erro nos comentários.<br>A resposta sai na quarta.</p>
+
+  <div class="rodape"><b>@sematalhos.dev</b><span>C#, .NET e SQL</span></div>
+</body>
+</html>
