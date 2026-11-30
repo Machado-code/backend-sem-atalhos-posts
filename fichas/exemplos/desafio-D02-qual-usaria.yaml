@@ -1,0 +1,33 @@
+# Exemplo do formato "Qual você usaria?" com o D02.
+tipo: desafio
+formato: qual-usaria
+numero: 5
+saida: fichas/exemplos/saida/desafio-D02
+codigo_a: |
+  double saldo = 0;
+  for (int i = 0; i < 10; i++)
+      saldo += 0.10;
+  Console.WriteLine(saldo == 1.00);
+codigo_b: |
+  decimal saldo = 0;
+  for (int i = 0; i < 10; i++)
+      saldo += 0.10m;
+  Console.WriteLine(saldo == 1.00m);
+csharp:
+  - {nome: versão A, programa: "double saldo = 0;\nfor (int i = 0; i < 10; i++)\n    saldo += 0.10;\nConsole.WriteLine(saldo == 1.00);", saida: "False"}
+  - {nome: versão B, programa: "decimal saldo = 0;\nfor (int i = 0; i < 10; i++)\n    saldo += 0.10m;\nConsole.WriteLine(saldo == 1.00m);", saida: "True"}
+alt: >-
+  Duas versões do mesmo código que soma dez moedas de 10 centavos e compara com 1 real:
+  a versão A usa double e a versão B usa decimal.
+instagram: |
+  Dez moedas de 10 centavos dão um real. As duas versões compilam.
+
+  Qual você usaria, A ou B? Comenta o porquê.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Duas formas de somar dez moedas de 10 centavos. As duas compilam e rodam.
+
+  Num sistema que mexe com dinheiro, qual você colocaria em produção, e por quê?
+
+  #dotnet #csharp #backend

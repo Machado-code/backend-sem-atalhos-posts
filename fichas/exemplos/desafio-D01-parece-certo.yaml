@@ -1,0 +1,31 @@
+# Semana 2, segunda (30/11): D01 no formato "Parece certo".
+tipo: desafio
+formato: parece-certo
+numero: 2
+saida: fichas/exemplos/saida/desafio-02
+codigo: |
+  int aprovados = 18;
+  int inscritos = 25;
+  double percentual = aprovados / inscritos * 100;
+
+  Console.WriteLine($"Aprovação: {percentual}%");
+csharp:
+  saida: "Aprovação: 0%"
+alt: >-
+  Trecho de C# que divide 18 aprovados por 25 inscritos, multiplica por 100, guarda
+  num double e imprime a porcentagem de aprovação. Acima, a frase "Compila, roda e
+  parece certo. O que está errado aqui?".
+instagram: |
+  Compila, roda, não dá erro nenhum e está errado.
+
+  18 de 25 passaram. Onde está o problema? Aponta nos comentários. Na quarta eu mostro, com o cronômetro correndo.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Compila, roda e não dá erro nenhum. Mesmo assim, o relatório mostra um número errado.
+
+  É o tipo de bug que passa no code review porque "parece certo": a variável é double, a conta tem sentido, o resultado sai sem exceção. Só que o número na tela não bate com a realidade.
+
+  Onde você mexeria? Conta nos comentários. Na quarta eu mostro o passo a passo para achar.
+
+  #dotnet #csharp #backend

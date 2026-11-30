@@ -1,0 +1,35 @@
+# Exemplo do formato PR com o D03.
+tipo: desafio
+formato: pr
+numero: 7
+saida: fichas/exemplos/saida/desafio-D03
+pr_titulo: "Limpa as tarefas canceladas"
+pr_numero: 128
+# No diff, cada linha começa com "+ " (entrou), "- " (saiu) ou dois espaços (contexto).
+# O "|2" diz ao YAML que o recuo do bloco é de 2 espaços.
+codigo: |2
+    var tarefas = new List<string>
+      { "estudar", "CANCELADA: bar", "treinar" };
+
+  + foreach (var t in tarefas)
+  +     if (t.StartsWith("CANCELADA"))
+  +         tarefas.Remove(t);
+
+    Console.WriteLine(string.Join(", ", tarefas));
+csharp:
+  excecao: InvalidOperationException
+alt: >-
+  Pull request "Limpa as tarefas canceladas" que adiciona um foreach percorrendo uma
+  lista de tarefas e removendo, dentro do próprio laço, as que começam com "CANCELADA".
+instagram: |
+  O PR é pequeno, o teste local passou e o autor está esperando seu ok.
+
+  Você aprovaria? Aprova ou pede mudança, e comenta o porquê.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Um PR de três linhas para limpar tarefas canceladas. Pequeno, legível e com um problema que só aparece em produção.
+
+  Você aprovaria do jeito que está? Se pedir mudança, qual seria?
+
+  #dotnet #csharp #codereview
