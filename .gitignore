@@ -1,0 +1,5 @@
+# Saídas dos exemplos do gerador: dá para gerar de novo a partir das fichas
+fichas/exemplos/saida/*.png
+fichas/exemplos/saida/*.mp4
+fichas/exemplos/saida/*.pdf
+__pycache__/

@@ -132,6 +132,7 @@ def gerar(ficha_path, ficha, so_previa=False, **_):
     if not so_previa:
         r["png"] = str(png)
         r["md"] = escrever_md(ficha_path, ficha, base)
+        r["arquivos"] = {"imagens": [png.name], "alts": [ficha["alt"]], "pdf": None}
     r["csharp"] = csharp.conferir_ficha(ficha)
     return r
 

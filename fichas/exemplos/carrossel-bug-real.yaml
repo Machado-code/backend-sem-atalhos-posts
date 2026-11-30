@@ -1,0 +1,64 @@
+# Quadro "Bug real": incidente clássico contado como cenário (5 a 7 slides).
+tipo: carrossel
+formato: bug-real
+saida: fichas/exemplos/saida/bug-real
+slides:
+  - titulo: "O pedido que foi cobrado *duas vezes*"
+    sub: "Um caso comum em API de pagamento."
+    blocos:
+      - selos: ["sintoma", "investigação", "causa", "correção", "lição"]
+      - texto: "O cliente clicou em \"Pagar\" uma vez. O cartão foi cobrado duas."
+    alt: "Slide 1 de 5: \"O pedido que foi cobrado duas vezes. Um caso comum em API de pagamento.\" As etapas sintoma, investigação, causa, correção e lição; o cliente clicou em Pagar uma vez e foi cobrado duas."
+  - num: "1."
+    titulo: "Sintoma"
+    blocos:
+      - codigo: |
+          10:42:07.118  POST /pedidos/981/pagar  201
+          10:42:07.940  POST /pedidos/981/pagar  201
+        destacar: [1, 2]
+      - texto: "Dois pagamentos aprovados para o mesmo pedido, com *822 ms* de diferença. Nenhum erro no log."
+    alt: "Slide 2 de 5: \"1. Sintoma.\" Duas linhas de log com POST /pedidos/981/pagar respondendo 201, com 822 ms de diferença, e nenhum erro registrado."
+  - num: "2."
+    titulo: "Investigação"
+    blocos:
+      - texto:
+          - "O app mostra um carregando depois do clique. A rede do celular estava lenta: sem resposta em 800 ms, o app *tentou de novo*."
+          - "A primeira requisição não tinha falhado. Só estava demorando."
+    alt: "Slide 3 de 5: \"2. Investigação.\" Com a rede lenta, o app reenviou a requisição depois de 800 ms sem resposta, mas a primeira não tinha falhado, só estava demorando."
+  - num: "3 e 4."
+    titulo: "Causa e correção"
+    blocos:
+      - codigo: |
+          [HttpPost("{id}/pagar")]
+          public async Task<IActionResult> Pagar(
+              int id,
+              [FromHeader(Name = "Idempotency-Key")]
+              string chave)
+          {
+              if (await _pagamentos.JaExiste(chave))
+                  return Ok(await _pagamentos.Buscar(chave));
+              ...
+          }
+        destacar: [4, 5, 7, 8]
+      - nota: "A mesma chave nunca cobra duas vezes."
+    alt: "Slide 4 de 5: \"3 e 4. Causa e correção.\" A rota de pagamento não aceitava repetição segura. A correção recebe uma chave de idempotência no cabeçalho e, se o pagamento com essa chave já existe, devolve o resultado anterior em vez de cobrar de novo."
+  - titulo: "Lição"
+    blocos:
+      - lista:
+          - {titulo: "Rede lenta gera repetição", texto: "o cliente, o app ou o proxy tentam de novo"}
+          - {titulo: "Repetir não pode cobrar de novo", texto: "operação com dinheiro precisa ser idempotente"}
+          - {titulo: "Log sem erro não é log sem problema", texto: "procure pares de requisição iguais"}
+      - nota: "Salve para o próximo endpoint de pagamento."
+    alt: "Slide 5 de 5: \"Lição\": rede lenta gera repetição; repetir não pode cobrar de novo, então operação com dinheiro precisa ser idempotente; log sem erro não é log sem problema."
+instagram: |
+  O cliente clicou uma vez e foi cobrado duas. Nenhum erro no log.
+
+  Um caso comum em API de pagamento, do sintoma à lição. Arrasta para ver.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Um cliente clica em "Pagar" uma vez e o cartão é cobrado duas. O log não mostra nenhum erro.
+
+  É um caso comum quando a rede está lenta e o cliente tenta de novo. No documento: sintoma, investigação, causa, correção com chave de idempotência e a lição.
+
+  #dotnet #csharp #backend

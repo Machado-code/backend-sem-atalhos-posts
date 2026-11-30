@@ -1,6 +1,7 @@
 # Ideia: gerador de posts por ficha (vinda da Vorinn)
 
-Status: **ideia**, compartilhada pelo projeto da Vorinn em 28/11/2026 a pedido do Matheus.
+Status: **aprovado em 30/11/2026** e em produção a partir da semana 3. Ideia compartilhada
+pelo projeto da Vorinn em 28/11 a pedido do Matheus. Uso atual em `gerador/README.md`.
 Só muda o jeito de produzir com o ok dele. A tarefa de domingo não muda o jeito de produzir
 por conta própria; no máximo sugere, em uma linha do resumo, onde a ficha ajudaria.
 

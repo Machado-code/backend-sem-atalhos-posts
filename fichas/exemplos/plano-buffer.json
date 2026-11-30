@@ -1,0 +1,80 @@
+[
+  {
+    "ficha": "fichas/exemplos/desafio-D01-parece-certo.yaml",
+    "data": "2026-11-30",
+    "tipo": "desafio",
+    "formato": "parece-certo",
+    "instagram": {
+      "dueAt": "2026-11-30T19:00:00-03:00",
+      "texto": "Compila, roda, não dá erro nenhum e está errado.\n\n18 de 25 passaram. Onde está o problema? Aponta nos comentários. Na quarta eu mostro, com o cronômetro correndo.\n\n#dotnet #csharp #backend",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "fichas/exemplos/saida/desafio-02.png",
+          "alt": "Trecho de C# que divide 18 aprovados por 25 inscritos, multiplica por 100, guarda num double e imprime a porcentagem de aprovação. Acima, a frase \"Compila, roda e parece certo. O que está errado aqui?\"."
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-11-30T08:30:00-03:00",
+      "texto": "Compila, roda e não dá erro nenhum. Mesmo assim, o relatório mostra um número errado.\n\nÉ o tipo de bug que passa no code review porque \"parece certo\": a variável é double, a conta tem sentido, o resultado sai sem exceção. Só que o número na tela não bate com a realidade.\n\nOnde você mexeria? Conta nos comentários. Na quarta eu mostro o passo a passo para achar.\n\n#dotnet #csharp #backend",
+      "asset": {
+        "imagem": "fichas/exemplos/saida/desafio-02.png",
+        "alt": "Trecho de C# que divide 18 aprovados por 25 inscritos, multiplica por 100, guarda num double e imprime a porcentagem de aprovação. Acima, a frase \"Compila, roda e parece certo. O que está errado aqui?\"."
+      }
+    }
+  },
+  {
+    "ficha": "fichas/exemplos/reels-D01.yaml",
+    "data": "2026-12-02",
+    "tipo": "reels-cronometro",
+    "formato": null,
+    "instagram": {
+      "dueAt": "2026-12-02T19:00:00-03:00",
+      "texto": "Compilou, rodou e imprimiu 0%. Nenhum erro, nenhum aviso.\n\nint ÷ int descarta o decimal antes do × 100. Um (double) no lugar certo resolve.\n\nAchou antes do cronômetro? Conta o tempo aqui 👇\nQuer o método em 5 passos para achar bugs assim sem IA? Comenta AMOSTRA que eu te mando no direct.\n\n#dotnet #csharp #backend",
+      "tipo": "reel",
+      "assets": [
+        {
+          "video": "fichas/exemplos/saida/resposta-02.mp4"
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-02T08:30:00-03:00",
+      "texto": "A resposta do desafio de segunda, em 25 segundos.\n\nO problema é a divisão inteira: 18 / 25 entre dois int dá 0, e o double só entra depois, quando o decimal já se perdeu. Converter antes de dividir resolve.\n\nO que vale levar para o dia a dia não é o cast, é o caminho: rodar, ver a saída errada, pôr um breakpoint na conta e olhar o valor antes de mudar qualquer linha.\n\nQuanto tempo você levou para achar?\n\n#dotnet #csharp #backend",
+      "asset": {
+        "video": "fichas/exemplos/saida/resposta-02-linkedin.mp4"
+      }
+    }
+  },
+  {
+    "ficha": "fichas/exemplos/carrossel-antes-e-depois.yaml",
+    "data": "2026-12-04",
+    "tipo": "carrossel",
+    "formato": "antes-e-depois",
+    "instagram": {
+      "dueAt": "2026-12-04T19:00:00-03:00",
+      "texto": "Somar texto dentro de um foreach funciona, mas cria uma string nova a cada volta.\n\nArrasta para ver o jeito certo, e quando usar cada um.\n\n#dotnet #csharp #backend",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "fichas/exemplos/saida/antes-e-depois-1.png",
+          "alt": "Slide 1 de 2: \"Concatenar texto num laço.\" Antes: um foreach somando nome e vírgula numa string, que cria uma string nova a cada volta. Depois: string.Join com vírgula, numa passada só e sem a vírgula sobrando no fim."
+        },
+        {
+          "imagem": "fichas/exemplos/saida/antes-e-depois-2.png",
+          "alt": "Slide 2 de 2: \"E quando precisa de laço?\" Um StringBuilder recebendo cada nome com Append e virando texto no fim com ToString; ele cresce no mesmo lugar, sem copiar tudo a cada volta."
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-04T08:30:00-03:00",
+      "texto": "Concatenar texto num laço funciona e passa no review. Em listas grandes, vira um problema de memória e tempo.\n\nNo documento, o antes e depois, e quando faz sentido usar StringBuilder.\n\n#dotnet #csharp #backend",
+      "asset": {
+        "documento": "fichas/exemplos/saida/antes-e-depois.pdf",
+        "titulo": "Concatenar texto num laço",
+        "capa": "fichas/exemplos/saida/antes-e-depois-1.png"
+      }
+    }
+  }
+]

@@ -1,0 +1,38 @@
+# Sexta de venda (V01, refeita pelo gerador, só os slides 1 e 5).
+tipo: carrossel
+formato: venda
+saida: fichas/exemplos/saida/venda-V01
+slides:
+  - titulo: "A IA escreve o código.\nVocê sabe dizer se ele está *certo*?"
+    blocos:
+      - codigo: |
+          double percentual =
+              aprovados / inscritos * 100;
+        apagar: [2]
+        cabecalho: [Program.cs, sugestão da IA]
+      - selos: ["✓ compila", "✓ roda", {texto: "? está certo", alerta: true}]
+      - nota: "Aceitar leva um segundo.\nSaber se está certo é com você."
+    alt: "Slide 1 de 2: \"A IA escreve o código. Você sabe dizer se ele está certo?\" Um editor com a sugestão da IA double percentual = aprovados / inscritos * 100, e três selos: compila, roda e, em vermelho, \"? está certo\"."
+  - titulo: "Dev !Raiz!"
+    sub: "5 guias práticos de C#, .NET e SQL para treinar com a IA desligada."
+    blocos:
+      - lista:
+          - {titulo: Debugging sem IA, extra: "3 a 4 h"}
+          - {titulo: API REST em .NET, extra: "6 a 8 h"}
+          - {titulo: SQL na mão, extra: "5 a 6 h"}
+          - {titulo: Servidor HTTP do zero, extra: "4 a 5 h"}
+          - {titulo: Treino para entrevista, extra: "8 a 10 h"}
+      - preco: {valor: "R$ 47", rotulo: "pagamento único", detalhes: "PDF com os 5 guias, projetos .NET prontos para rodar e plano de 4 semanas."}
+    alt: "Slide 2 de 2: \"Dev Raiz: 5 guias práticos de C#, .NET e SQL para treinar com a IA desligada.\" Os guias com o tempo de cada um e o preço: R$ 47, pagamento único."
+instagram: |
+  A IA escreve código rápido. O problema é que ela erra com a mesma confiança com que acerta.
+
+  Essa é a ideia do Dev Raiz: 5 guias práticos de C#, .NET e SQL para treinar com a IA desligada. O link está no perfil.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Escrever código ficou rápido; saber se ele está certo continua sendo com a gente.
+
+  Foi com essa ideia que montei o Dev Raiz: 5 guias práticos de C#, .NET e SQL para treinar com a IA desligada. No documento, o que cada guia treina.
+
+  #dotnet #csharp #backend

@@ -108,7 +108,9 @@ grátis (automação do NicoChat). Para puxar esses comentários:
 - Visual: o da página (papel quadriculado, tinta azul-marinho, caneta vermelha, marca-texto
   amarelo, fontes DejaVu Sans Mono e DejaVu Serif). Topo com "sem/atalhos" e o nome do
   quadro; rodapé com "@sematalhos.dev". Nunca o nome do Matheus nas imagens.
-  Modelos: `posts/2026-11/desafio-01.html` e `posts/modelos/`.
+  Produção: fichas YAML montadas pelo gerador (`gerador/README.md`), a partir da
+  semana 3; os modelos `posts/2026-11/desafio-01.html` e `posts/modelos/` ficam como
+  reserva.
 
 ## Fila
 

@@ -33,10 +33,11 @@ def esc(t):
 
 
 def marcar(texto, classe="marcado"):
-    """*palavra* vira marca-texto; `codigo` vira <code>. Escapa o resto."""
+    """*palavra* vira marca-texto, !palavra! fica em vermelho e `codigo` vira <code>. Escapa o resto."""
     t = esc(texto)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*([^*]+)\*", rf'<span class="{classe}">\1</span>', t)
+    t = re.sub(r"!([^!\s][^!]*)!", r'<span class="vermelho">\1</span>', t)
     return t
 
 
@@ -101,8 +102,25 @@ def conferir_textos(ficha, tipo, imagem_textos):
         p.append("linkedin: 'link na bio' não existe no LinkedIn (o link vai no texto, quando a fase permitir)")
     if re.search(r"\bamostra\b", li, re.I) and re.search(r"coment", li, re.I):
         p.append("linkedin: a chamada AMOSTRA é só no Instagram (lá não há automação)")
-    if tipo == "desafio" and re.search(r"comente amostra|comenta amostra", ig, re.I):
+    amostra = re.search(r"comente amostra|comenta amostra", ig, re.I)
+    if tipo == "desafio" and amostra:
         p.append("instagram: a chamada AMOSTRA nunca vai no post de segunda")
+    if ficha.get("formato") == "venda" and amostra:
+        p.append("instagram: no post de venda a chamada é a de compra; a AMOSTRA vai na quarta")
+    if ficha.get("formato") == "bug-real":
+        tudo = " ".join([ig, li] + [str(t) for _, t in imagem_textos])
+        if re.search(r"aconteceu comigo|comigo|na minha empresa|no meu trabalho|no meu emprego", tudo, re.I):
+            p.append("bug real: contar como cenário ('um caso comum'), nunca como algo que aconteceu com o Matheus")
+    semana = ficha.get("semana")
+    link = re.compile(r"sematalhos\.dev\.br|kiwify|pay\.", re.I)
+    if semana and int(semana) <= 2:
+        for canal, t in (("instagram", ig), ("linkedin", li)):
+            if link.search(t):
+                p.append(f"{canal}: semanas 1 e 2 não têm link no post (o link fica só no perfil)")
+    if semana and 3 <= int(semana) <= 4 and tipo in ("resposta", "reels"):
+        for canal, t in (("instagram", ig), ("linkedin", li)):
+            if not re.search(r"guia \d", t, re.I):
+                p.append(f"{canal}: semanas 3 e 4 terminam a resposta com 'Esse é um dos detalhes que o Guia N treina' e o link")
     for onde, t in imagem_textos:
         if re.search(r"matheus", str(t), re.I):
             p.append(f"{onde}: o nome do Matheus não aparece nas imagens da marca")

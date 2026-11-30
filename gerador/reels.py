@@ -145,9 +145,12 @@ def gerar(ficha_path, ficha, so_previa=False, quadros=None, **_):
         filmar.filmar(url, str(mudo), 20.5, 4.5)
         som.main(url, str(mudo), str(base.parent / f"{base.name}{sufixo}.mp4"))
     capa = base.parent / f"{base.name}-capa.png"
-    capa.write_bytes((tmp / "q-instagram-18.80.png").read_bytes()) if (tmp / "q-instagram-18.80.png").exists() else None
+    if (tmp / "q-instagram-18.80.png").exists():
+        capa.write_bytes((tmp / "q-instagram-18.80.png").read_bytes())
     r["mp4"] = str(base.parent / f"{base.name}.mp4")
     r["md"] = escrever_md(ficha_path, f, base)
+    r["arquivos"] = {"video": f"{base.name}.mp4", "video_linkedin": f"{base.name}-linkedin.mp4",
+                     "capa": f"{base.name}-capa.png"}
     return r
 
 
