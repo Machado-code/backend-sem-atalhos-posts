@@ -78,8 +78,42 @@ def tokens_cs(linha):
     return out
 
 
-def html_cs(linha):
-    return "".join(f'<span class="{c}">{esc(t)}</span>' if c else esc(t) for c, t in tokens_cs(linha))
+SQL_PALAVRAS = set("""ADD ALL ALTER AND AS ASC BETWEEN BY CASE CREATE DELETE DESC DISTINCT DROP ELSE END EXISTS
+FROM FULL GROUP HAVING IN INDEX INNER INSERT INTO IS JOIN KEY LEFT LIKE LIMIT NOT NULL OFFSET ON OR ORDER OUTER
+PRIMARY REFERENCES RIGHT SELECT SET TABLE THEN UNION UNIQUE UPDATE VALUES WHEN WHERE WITH""".split())
+
+_TOKEN_SQL = re.compile(r"""
+    (?P<c>--.*$)
+  | (?P<s>'(?:[^']|'')*')
+  | (?P<n>\b\d+(?:\.\d+)?\b)
+  | (?P<w>\b[A-Za-z_][A-Za-z0-9_]*\b)
+  | (?P<o>.)
+""", re.X)
+
+
+def tokens_sql(linha):
+    out = []
+    for m in _TOKEN_SQL.finditer(linha):
+        tipo, txt = m.lastgroup, m.group(0)
+        if tipo == "w":
+            cls = "k" if txt.upper() in SQL_PALAVRAS else ("t" if txt.isupper() else "")
+        elif tipo == "o":
+            cls = ""
+        else:
+            cls = tipo
+        if out and out[-1][0] == cls == "":
+            out[-1] = ("", out[-1][1] + txt)
+        else:
+            out.append((cls, txt))
+    return out
+
+
+def html_cs(linha, linguagem="csharp"):
+    """Linha de código com realce. linguagem: csharp (padrão), sql ou text (sem realce)."""
+    if linguagem == "text":
+        return esc(linha)
+    toks = tokens_sql(linha) if linguagem == "sql" else tokens_cs(linha)
+    return "".join(f'<span class="{c}">{esc(t)}</span>' if c else esc(t) for c, t in toks)
 
 
 # ---------------------------------------------------------------- regras do projeto

@@ -25,24 +25,24 @@ def _tam_codigo(linhas, maximo=31, minimo=24):
     return max(minimo, min(maximo, int(LARGURA_UTIL / (maior * LARGURA_CHAR))))
 
 
-def _bloco_codigo(texto, destacar=(), notas=None):
+def _bloco_codigo(texto, destacar=(), notas=None, ling="csharp"):
     notas = {int(k): v for k, v in (notas or {}).items()}
     linhas = texto.rstrip("\n").split("\n")
     partes = []
     for i, l in enumerate(linhas, 1):
-        h = html_cs(l)
+        h = html_cs(l, ling)
         partes.append(f'<span class="linha">{h}</span>' if i in destacar else h)
         if i in notas:
             partes.append(f'<span class="nota-linha">  {esc(notas[i])}</span>')
     return "\n".join(partes), linhas
 
 
-def _bloco_diff(texto):
+def _bloco_diff(texto, ling="csharp"):
     partes, linhas = [], []
     for l in texto.rstrip("\n").split("\n"):
         marca, resto = (l[:2], l[2:]) if l[:2] in ("+ ", "- ") else ("  ", l[2:] if l.startswith("  ") else l)
         cls = {"+ ": "add", "- ": "del"}.get(marca, "ctx")
-        partes.append(f'<span class="{cls}">{html_cs(resto)}</span>')
+        partes.append(f'<span class="{cls}">{html_cs(resto, ling)}</span>')
         linhas.append("  " + resto)
     return "\n".join(partes), linhas
 
@@ -51,6 +51,7 @@ def contexto(ficha):
     tipo = ficha["tipo"]
     comum.exigir(ficha, "numero", "alt", "instagram", "linkedin")
     ctx = {"h1_px": 64, "opt_px": 40, "pr": None, "opcoes": None, "final": None}
+    ling = ficha.get("linguagem", "csharp")
     problemas, textos_img = [], []
     if tipo == "desafio":
         fmt = ficha.get("formato", "a-d")
@@ -65,20 +66,20 @@ def contexto(ficha):
             comum.exigir(ficha, "codigo_a", "codigo_b")
             blocos, todas = [], []
             for rot, campo in (("A", "codigo_a"), ("B", "codigo_b")):
-                h, ls = _bloco_codigo(ficha[campo])
+                h, ls = _bloco_codigo(ficha[campo], ling=ling)
                 blocos.append({"rotulo": rot, "html": h})
                 todas += ls
                 problemas += comum.conferir_codigo(ls, 6, 48, f"código {rot}")
             ctx["blocos"], ctx["code_px"] = blocos, _tam_codigo(todas)
         elif fmt == "pr":
             comum.exigir(ficha, "codigo", "pr_titulo")
-            h, ls = _bloco_diff(ficha["codigo"])
+            h, ls = _bloco_diff(ficha["codigo"], ling)
             ctx["blocos"], ctx["code_px"] = [{"html": h}], _tam_codigo(ls)
             ctx["pr"] = f'<b>PR #{esc(ficha.get("pr_numero", 42))}</b>  {esc(ficha["pr_titulo"])}'
             problemas += comum.conferir_codigo(ls, 12, 48)
         else:
             comum.exigir(ficha, "codigo")
-            h, ls = _bloco_codigo(ficha["codigo"])
+            h, ls = _bloco_codigo(ficha["codigo"], ling=ling)
             ctx["blocos"], ctx["code_px"] = [{"html": h}], _tam_codigo(ls)
             problemas += comum.conferir_codigo(ls, 12, 48)
         if fmt == "a-d":
@@ -96,7 +97,7 @@ def contexto(ficha):
         ctx["h1"] = f'Resposta: <span class="marcado">{esc(ficha["resposta"])}</span>'
         ctx["h1_px"] = 64 if len(str(ficha["resposta"])) <= 14 else 52
         ctx["sub"] = marcar(ficha.get("sub", ""))
-        h, ls = _bloco_codigo(ficha["codigo"], ficha.get("destacar", []), ficha.get("notas"))
+        h, ls = _bloco_codigo(ficha["codigo"], ficha.get("destacar", []), ficha.get("notas"), ling)
         ctx["blocos"], ctx["code_px"] = [{"html": h}], _tam_codigo(ls, maximo=29)
         problemas += comum.conferir_codigo(ls + [f"  {v}" for v in (ficha.get("notas") or {}).values()], 12, 48)
         ctx["final"] = [marcar(p) for p in ficha.get("final", [])]
