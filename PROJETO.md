@@ -56,6 +56,9 @@ em até 30 dias, com o mínimo de trabalho manual.
 - Ideia em avaliação (28/11): gerador de posts por ficha YAML, também vindo da Vorinn, para
   gastar menos tokens e conferir o código dos desafios. Detalhes em `pautas/ideia-gerador.md`;
   só muda o jeito de produzir com o ok do Matheus.
+- Ideia em avaliação (03/12): skill do projeto + scripts para o trabalho repetitivo, vinda da
+  Vorinn (lá já em uso). Detalhes em `pautas/ideia-skill-e-ferramentas.md`; só muda o jeito de
+  trabalhar com o ok do Matheus.
 
 ## Como nos comunicamos
 - `inbox/`: pedidos para o escritório. Um arquivo por pedido:
