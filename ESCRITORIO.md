@@ -14,7 +14,7 @@ junto com o Claude do claude.ai. Leia também o `PROJETO.md`, que é a memória 
 
 | Quem | Faz |
 | --- | --- |
-| Claude (claude.ai) | Página de vendas, banco de pautas, textos, imagens e vídeos dos posts; tarefa semanal (domingo 20h34) que cria os rascunhos no Buffer (Instagram e LinkedIn) e agenda depois do "aprovo" do Matheus. |
+| Claude (claude.ai) | Página de vendas, banco de pautas, textos, imagens e vídeos dos posts; tarefa semanal (domingo 17h37) que cria os rascunhos no Buffer (Instagram e LinkedIn) e agenda depois do "aprovo" do Matheus. |
 | Matheus | Responde "aprovo" (ou pede mudanças) uma vez por semana, responde os comentários e dá o "aprovo" nos PRs quando recebe o aviso de que estão prontos. |
 | Escritório | Tudo o que precisa de .NET ou de rodar código de verdade, sempre por pedido em `inbox/`. |
 
