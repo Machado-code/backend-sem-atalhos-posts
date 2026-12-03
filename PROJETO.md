@@ -9,7 +9,7 @@ em até 30 dias, com o mínimo de trabalho manual.
 
 ## Responsabilidades
 - Claude (claude.ai): página de vendas, posts, legendas e imagens; tarefa semanal
-  (domingo 20h34) que cria RASCUNHOS no Buffer e mostra a semana ao Matheus. Só agenda
+  (domingo 17h37) que cria RASCUNHOS no Buffer e mostra a semana ao Matheus. Só agenda
   depois que ele escreve "aprovo"; nunca publica direto.
 - Matheus: revisa a semana e responde "aprovo" (ou pede mudanças); responde comentários.
   Sem rosto e sem voz nos posts, para não gerar demanda.
