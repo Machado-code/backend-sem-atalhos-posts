@@ -32,8 +32,8 @@ Repositório privado `Machado-code/vorinn-interno` (mergeado em 03/12, PRs #1 e 
 | `ferramentas/prospeccao.py` | Mensagens de prospecção a partir de modelos + uma frase por empresa, com CSV para a planilha. |
 
 Para consultar o código, anexe o `vorinn-interno` à sessão (`add_repo`, só leitura). Ele é
-privado e tem a lista de empresas da prospecção da Vorinn: leia o que precisar, mas não copie
-dados de lá para este repositório.
+privado: leia só o código das ferramentas e não copie nada de lá para este repositório, que é
+público.
 
 ## Lições que valem para cá
 - **A skill salva na conta guarda só o `SKILL.md`.** Ela precisa ser autossuficiente; scripts e
