@@ -4,6 +4,8 @@
         gera as peças, uma prévia única (<pasta>/previa-semana.jpg) e, sem --previa,
         o plano do Buffer (<pasta>/plano-buffer.json) com textos, horários e arquivos
   python3 -m gerador <ficha.yaml> --quadros 3,9,18.8 prévia do Reels nesses instantes
+  python3 -m gerador plano [--semana N]              o que sai na semana (Fila) e as regras dela
+  python3 -m gerador esqueleto [--semana N] [--forcar]  as 3 fichas pré-preenchidas pelo banco
 
 Tipos: desafio (a-d, parece-certo, pr, qual-usaria), resposta, reels-cronometro e
 carrossel (passo-a-passo, antes-e-depois, mito-ou-verdade, comparacao, anatomia, bug-real,
@@ -35,8 +37,13 @@ def _modulo(tipo):
 
 
 def gerar_um(ficha_path, so_previa=False, quadros=None):
-    ficha = yaml.safe_load(pathlib.Path(ficha_path).read_text(encoding="utf-8"))
-    return ficha, _modulo(ficha.get("tipo")).gerar(str(ficha_path), ficha, so_previa=so_previa, quadros=quadros)
+    texto = pathlib.Path(ficha_path).read_text(encoding="utf-8")
+    ficha = yaml.safe_load(texto)
+    r = _modulo(ficha.get("tipo")).gerar(str(ficha_path), ficha, so_previa=so_previa, quadros=quadros)
+    corpo = yaml.safe_dump(ficha, allow_unicode=True)     # sem os comentários da ficha
+    if "PREENCHER" in corpo:
+        r["problemas"].insert(0, f"a ficha ainda tem {corpo.count('PREENCHER')} PREENCHER")
+    return ficha, r
 
 
 def relatar(nome, r):
@@ -127,6 +134,14 @@ def main(argv):
         print(__doc__)
         return 0
     so_previa = "--previa" in argv
+    if argv[0] in ("plano", "esqueleto"):
+        from . import plano
+        n = int(argv[argv.index("--semana") + 1]) if "--semana" in argv else None
+        if argv[0] == "plano":
+            print(plano.resumo(plano.plano(n)))
+        else:
+            plano.esqueleto(n, forcar="--forcar" in argv)
+        return 0
     if argv[0] == "semana":
         return semana(argv[1], so_previa)
     quadros = [float(x) for x in argv[argv.index("--quadros") + 1].split(",")] if "--quadros" in argv else None

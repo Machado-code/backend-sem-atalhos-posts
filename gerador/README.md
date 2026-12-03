@@ -6,6 +6,8 @@ escreve HTML à mão nem abre imagem em tamanho cheio. O objetivo é gastar meno
 semana. Aprovado pelo Matheus em 30/11 para a produção, a partir da semana 3.
 
 ```bash
+python3 -m gerador plano                                      # o que sai na próxima semana pendente
+python3 -m gerador esqueleto                                  # cria as 3 fichas já preenchidas pelo banco
 python3 -m gerador semana fichas/AAAA-MM/semana-NN --previa   # prévia única e checagens (rápido)
 python3 -m gerador semana fichas/AAAA-MM/semana-NN            # peças + .md + plano do Buffer
 python3 -m gerador <ficha.yaml> [--previa]                    # uma ficha só
@@ -25,10 +27,23 @@ sozinha no GitHub Actions em todo PR que mexe em `fichas/` ou `gerador/`.
 Inspirado no gerador da Vorinn, mas com visual, regras e formatos do Sem Atalhos. As
 regras de lá, inclusive a que barra "comente <palavra>", não valem aqui.
 
+## Plano e esqueleto da semana
+`plano` lê a Fila do banco de pautas (primeira semana `pendente`, ou `--semana N`) e mostra,
+em poucas linhas, as datas, as 3 pautas, a fase de venda, onde vai a chamada AMOSTRA e as
+hashtags. `esqueleto` cria `fichas/AAAA-MM/semana-NN/` com `seg-*.yaml`, `qua-*.yaml` e
+`sex-*.yaml`, já com tudo o que o banco tem: código, alternativas, resposta, explicação,
+datas, nomes de saída, hashtags, a chamada da fase, a AMOSTRA no dia certo e o palpite do
+C# (conferido depois pelo GitHub). O trecho do banco de cada pauta vai como comentário no
+topo da ficha, para não ser preciso ler o banco inteiro. O que é criação fica marcado com
+`PREENCHER`, e o gerador marca REVISAR enquanto houver algum. Não sobrescreve ficha
+existente sem `--forcar`.
+
 ## Campos comuns
 `tipo`, `formato`, `saida` (caminho sem extensão, ex.: `posts/2026-12/desafio-03`),
 `data` (AAAA-MM-DD do post, para o plano do Buffer), `semana` (número da semana da Fila,
-para as regras de fase), `instagram`, `linkedin` e `csharp` (opcional).
+para as regras de fase), `instagram`, `linkedin`, `csharp` (opcional) e `linguagem`
+(`csharp` por padrão; `sql` ou `text` mudam o realce do código; nos blocos de carrossel,
+`linguagem` vai no próprio bloco).
 
 Marcação nos textos das imagens: `*palavra*` vira marca-texto, `!palavra!` fica em
 vermelho e `` `codigo` `` usa a fonte mono.

@@ -28,10 +28,11 @@ def _codigo(b):
     notas = {int(k): v for k, v in (b.get("notas") or {}).items()}
     partes = []
     for i, l in enumerate(linhas, 1):
-        h = esc(l) if i in apag else html_cs(l)
+        ling = b.get("linguagem", "csharp")
+        h = esc(l) if i in apag else html_cs(l, ling)
         if i in circ:
             ind = len(l) - len(l.lstrip(" "))
-            h = " " * ind + f'<span class="circulado">{html_cs(l.lstrip(" "))}</span>'
+            h = " " * ind + f'<span class="circulado">{html_cs(l.lstrip(" "), ling)}</span>'
         if i in dest:
             h = f'<span class="linha">{h}</span>'
         if i in apag:
