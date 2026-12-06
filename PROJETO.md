@@ -119,3 +119,7 @@ em até 30 dias, com o mínimo de trabalho manual.
   (desafio, resposta, Reels, carrosséis de sexta, venda, humor, Bug real, Dev Raiz
   responde); a tarefa de domingo passa a usá-lo a partir da semana 3. Automação com o
   escritório em pausa: pedidos ao escritório passam pelo Matheus.
+- 2026-12-06: semana 3 agendada no Buffer (Instagram e LinkedIn), a primeira feita pelo
+  gerador: desafio D13 no formato PR na segunda, resposta em imagem na quarta (Guia 3 e
+  link) e carrossel de lançamento V03 na sexta, com o cupom DEVRAIZ (R$ 37 até 18/12).
+  O Matheus cria o cupom na Kiwify em 09/12.

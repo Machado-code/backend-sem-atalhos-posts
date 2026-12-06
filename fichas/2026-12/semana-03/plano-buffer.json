@@ -1,0 +1,90 @@
+[
+  {
+    "ficha": "fichas/2026-12/semana-03/seg-D13.yaml",
+    "data": "2026-12-07",
+    "tipo": "desafio",
+    "formato": "pr",
+    "instagram": {
+      "dueAt": "2026-12-07T19:00:00-03:00",
+      "texto": "A pegadinha de SQL mais comum em entrevista, agora num code review.\n\nO PR troca JOIN por LEFT JOIN para o relatório mostrar também quem nunca comprou, como o Hugo. O objetivo é ele aparecer com 0 pedidos.\n\nVocê aprovaria? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta.\n\n#sql #backend #dotnet",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/desafio-03.png",
+          "alt": "Desafio da semana #3: \"Você aprovaria esse PR?\" PR #103, \"Relatório mostra clientes sem pedido\". Objetivo: o Hugo, que nunca fez pedido, aparecer com 0. O diff de SQL: SELECT c.nome, COUNT(*) AS pedidos FROM clientes c; sai a linha JOIN pedidos p ON p.cliente_id = c.id e entra LEFT JOIN pedidos p ON p.cliente_id = c.id; GROUP BY c.id, c.nome. Abaixo: \"Aprova ou pede mudança? Comenta o porquê.\""
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-07T08:30:00-03:00",
+      "texto": "A pegadinha de SQL mais comum em entrevista técnica também aparece em code review, só que ninguém avisa que é pegadinha.\n\nO pedido era simples: o relatório de pedidos por cliente precisa mostrar também quem nunca comprou, com 0. O PR troca o JOIN por LEFT JOIN, a consulta roda sem erro e o Hugo, que nunca fez um pedido, passa a aparecer na lista.\n\nRelatórios assim costumam alimentar painel, meta de vendas e campanha de reativação, e um número que parece possível passa fácil pela revisão.\n\nVocê aprovaria do jeito que está? Se pedir mudança, qual seria? A resposta sai na quarta.\n\n#sql #backend #dotnet",
+      "asset": {
+        "imagem": "posts/2026-12/desafio-03.png",
+        "alt": "Desafio da semana #3: \"Você aprovaria esse PR?\" PR #103, \"Relatório mostra clientes sem pedido\". Objetivo: o Hugo, que nunca fez pedido, aparecer com 0. O diff de SQL: SELECT c.nome, COUNT(*) AS pedidos FROM clientes c; sai a linha JOIN pedidos p ON p.cliente_id = c.id e entra LEFT JOIN pedidos p ON p.cliente_id = c.id; GROUP BY c.id, c.nome. Abaixo: \"Aprova ou pede mudança? Comenta o porquê.\""
+      }
+    }
+  },
+  {
+    "ficha": "fichas/2026-12/semana-03/qua-D13.yaml",
+    "data": "2026-12-09",
+    "tipo": "resposta",
+    "formato": null,
+    "instagram": {
+      "dueAt": "2026-12-09T19:00:00-03:00",
+      "texto": "Resposta: pede mudança.\n\nCom o LEFT JOIN, o Hugo ganha uma linha com os campos do pedido em NULL. O COUNT(*) conta linhas, então ele aparece com 1 pedido sem nunca ter comprado.\n\nA correção é contar uma coluna do pedido: COUNT(p.id) ignora o NULL e mostra o certo, 0.\n\nEsse é um dos detalhes que o Guia 3 treina. O link está no perfil.\n\nQuer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direct.\n\n#sql #backend #dotnet",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/resposta-03.png",
+          "alt": "Resposta do desafio #3: pede mudança. Com o LEFT JOIN, o Hugo ganha uma linha com o pedido em NULL, e o COUNT(*) conta essa linha: 1. Abaixo, a consulta corrigida, com a linha SELECT c.nome, COUNT(p.id) AS pedidos destacada e a nota \"COUNT(p.id) ignora o NULL\". Texto final: COUNT(*) conta linhas, COUNT(p.id) conta pedidos e o Hugo fica com 0; quem já comprou não muda, só quem nunca comprou estava errado."
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-09T08:30:00-03:00",
+      "texto": "Resposta do desafio de segunda: eu pediria mudança.\n\nO LEFT JOIN cria uma linha para o Hugo com os campos do pedido em NULL. COUNT(*) conta linhas, não pedidos, então ele aparece com 1. Contando uma coluna do pedido, como o id, o NULL é ignorado e o relatório mostra o certo: 0.\n\nÉ o tipo de erro que passa no teste rápido, porque todo cliente que já comprou continua com o número certo. Só quem nunca comprou fica errado, e era justamente esse grupo que o PR queria mostrar. Na revisão, eu sempre pergunto o que acontece com a linha que o LEFT JOIN cria.\n\nEsse é um dos detalhes que o Guia 3 treina. https://sematalhos.dev.br\n\n#sql #backend #dotnet",
+      "asset": {
+        "imagem": "posts/2026-12/resposta-03.png",
+        "alt": "Resposta do desafio #3: pede mudança. Com o LEFT JOIN, o Hugo ganha uma linha com o pedido em NULL, e o COUNT(*) conta essa linha: 1. Abaixo, a consulta corrigida, com a linha SELECT c.nome, COUNT(p.id) AS pedidos destacada e a nota \"COUNT(p.id) ignora o NULL\". Texto final: COUNT(*) conta linhas, COUNT(p.id) conta pedidos e o Hugo fica com 0; quem já comprou não muda, só quem nunca comprou estava errado."
+      }
+    }
+  },
+  {
+    "ficha": "fichas/2026-12/semana-03/sex-V03.yaml",
+    "data": "2026-12-11",
+    "tipo": "carrossel",
+    "formato": "venda",
+    "instagram": {
+      "dueAt": "2026-12-11T19:00:00-03:00",
+      "texto": "Semana de lançamento do Dev Raiz.\n\nSão 5 guias práticos de C#, .NET e SQL para treinar o que nenhuma IA aprende por você: ler um erro, montar uma API, escrever SQL, entender HTTP e resolver lógica sob pressão. Arrasta para ver o que cada guia treina e o que vem no pacote.\n\nAté 18/12, o cupom DEVRAIZ deixa por R$ 37. Depois, volta para R$ 47.\n\nO link está no perfil.\n\n#dotnet #csharp #backend",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/venda-03-1.png",
+          "alt": "Slide 1 de 4: \"Semana de lançamento. O que tem dentro do Dev Raiz?\" 5 guias práticos de C#, .NET e SQL, com uma regra: IA desligada durante o treino. Três selos: PDF de 82 páginas, solução .NET pronta e plano de 4 semanas. \"Arrasta para ver o que cada guia treina.\""
+        },
+        {
+          "imagem": "posts/2026-12/venda-03-2.png",
+          "alt": "Slide 2 de 4: \"O que cada guia treina\". 1, Debugging sem IA (3 a 4 h): stack trace, breakpoint condicional, git bisect e 10 bugs reais. 2, API REST em .NET (6 a 8 h): 7 passos com EF Core, validação, erros e login com JWT. 3, SQL na mão (5 a 6 h): 25 exercícios e um laboratório com 1 milhão de linhas. 4, Servidor HTTP do zero (4 a 5 h): um servidor em C# sem ASP.NET, com rotas, headers e CORS. 5, Treino para entrevista (8 a 10 h): 20 exercícios clássicos com testes e Big O comentado."
+        },
+        {
+          "imagem": "posts/2026-12/venda-03-3.png",
+          "alt": "Slide 3 de 4: \"O que vem no pacote\". PDF de 82 páginas com os 5 guias, atividades e um checklist no fim de cada um; solução .NET pronta com os bugs para depurar, a API, o SQL com Docker, o servidor e os exercícios com testes; soluções separadas, para conferir só depois de tentar; plano de 4 semanas, com cerca de 26 a 33 horas de prática. Nota: funciona com .NET 8 ou mais novo, no Windows, Linux e macOS."
+        },
+        {
+          "imagem": "posts/2026-12/venda-03-4.png",
+          "alt": "Slide 4 de 4: \"Dev Raiz: 5 guias práticos de C#, .NET e SQL para treinar com a IA desligada.\" Preço de lançamento: R$ 37 com o cupom DEVRAIZ, até 18/12; depois, R$ 47. Pagamento único, com garantia de 7 dias pela Kiwify. Endereço: sematalhos.dev.br."
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-11T08:30:00-03:00",
+      "texto": "Esta é a semana de lançamento do Dev Raiz.\n\nSão 5 guias práticos de C#, .NET e SQL, com uma regra de ouro: IA desligada durante o treino, só a documentação oficial. Debugging com stack trace e git bisect, uma API REST montada em 7 passos, SQL com um laboratório de 1 milhão de linhas, um servidor HTTP escrito do zero e 20 exercícios de entrevista com testes. No documento, o que cada guia treina e o que vem no pacote.\n\nNão é contra IA. É para saber conferir o que ela entrega, seja num code review, num incidente ou numa entrevista ao vivo.\n\nAté 18/12, o cupom DEVRAIZ deixa por R$ 37 (depois, R$ 47): https://sematalhos.dev.br\n\n#dotnet #csharp #backend",
+      "asset": {
+        "documento": "posts/2026-12/venda-03.pdf",
+        "titulo": "Semana de lançamento. O que tem dentro do Dev Raiz?",
+        "capa": "posts/2026-12/venda-03-1.png"
+      }
+    }
+  }
+]
