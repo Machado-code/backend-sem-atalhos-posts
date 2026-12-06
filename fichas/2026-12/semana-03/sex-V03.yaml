@@ -1,0 +1,80 @@
+# Sexta 11/12: V03 (venda)
+# id: V03 | tema: Lançamento: o que tem nos 5 guias | obs: Tabela dos guias + cupom + link
+# Conteúdo conferido com docs/index.html (guias, horas, pacote, preço e garantia).
+# Cupom DEVRAIZ (R$ 37) só nos primeiros 7 dias: data a confirmar com o Matheus.
+# Sem AMOSTRA aqui: na semana com sexta de venda, ela vai na quarta.
+
+tipo: carrossel
+formato: venda
+data: '2026-12-11'
+semana: 3
+saida: posts/2026-12/venda-03
+slides:
+- titulo: "Semana de lançamento.\nO que tem *dentro* do Dev Raiz?"
+  sub: "5 guias práticos de C#, .NET e SQL. Uma regra: IA desligada durante o treino."
+  blocos:
+  - selos: ["PDF de 82 páginas", "solução .NET pronta", "plano de 4 semanas"]
+  - nota: "Arrasta para ver o que cada guia treina."
+  alt: "Slide 1 de 4: \"Semana de lançamento. O que tem dentro do Dev Raiz?\" 5 guias práticos de C#, .NET e SQL, com uma regra: IA desligada durante o treino. Três selos: PDF de 82 páginas, solução .NET pronta e plano de 4 semanas. \"Arrasta para ver o que cada guia treina.\""
+- titulo: "O que cada guia *treina*"
+  blocos:
+  - lista:
+    - titulo: Debugging sem IA
+      texto: stack trace, breakpoint condicional, git bisect e 10 bugs reais
+      extra: 3 a 4 h
+    - titulo: API REST em .NET
+      texto: 7 passos com EF Core, validação, erros e login com JWT
+      extra: 6 a 8 h
+    - titulo: SQL na mão
+      texto: 25 exercícios e um laboratório com 1 milhão de linhas
+      extra: 5 a 6 h
+    - titulo: Servidor HTTP do zero
+      texto: um servidor em C# sem ASP.NET, com rotas, headers e CORS
+      extra: 4 a 5 h
+    - titulo: Treino para entrevista
+      texto: 20 exercícios clássicos com testes e Big O comentado
+      extra: 8 a 10 h
+  alt: "Slide 2 de 4: \"O que cada guia treina\". 1, Debugging sem IA (3 a 4 h): stack trace, breakpoint condicional, git bisect e 10 bugs reais. 2, API REST em .NET (6 a 8 h): 7 passos com EF Core, validação, erros e login com JWT. 3, SQL na mão (5 a 6 h): 25 exercícios e um laboratório com 1 milhão de linhas. 4, Servidor HTTP do zero (4 a 5 h): um servidor em C# sem ASP.NET, com rotas, headers e CORS. 5, Treino para entrevista (8 a 10 h): 20 exercícios clássicos com testes e Big O comentado."
+- titulo: "O que vem no *pacote*"
+  blocos:
+  - lista:
+      - titulo: PDF de 82 páginas
+        texto: os 5 guias, com atividades e um checklist no fim de cada um
+      - titulo: Solução .NET pronta
+        texto: os bugs para depurar, a API, o SQL com Docker, o servidor e os exercícios com testes
+      - titulo: Soluções separadas
+        texto: para conferir só depois de tentar
+      - titulo: Plano de 4 semanas
+        texto: a ordem mais natural, com cerca de 26 a 33 horas de prática
+    numeros: false
+  - nota: "Funciona com .NET 8 ou mais novo, no Windows, Linux e macOS."
+  alt: "Slide 3 de 4: \"O que vem no pacote\". PDF de 82 páginas com os 5 guias, atividades e um checklist no fim de cada um; solução .NET pronta com os bugs para depurar, a API, o SQL com Docker, o servidor e os exercícios com testes; soluções separadas, para conferir só depois de tentar; plano de 4 semanas, com cerca de 26 a 33 horas de prática. Nota: funciona com .NET 8 ou mais novo, no Windows, Linux e macOS."
+- titulo: Dev !Raiz!
+  sub: 5 guias práticos de C#, .NET e SQL para treinar com a IA desligada.
+  blocos:
+  - preco:
+      valor: R$ 37
+      rotulo: cupom DEVRAIZ
+      detalhes: Até 18/12. Depois, R$ 47. Pagamento único, com garantia de 7 dias pela Kiwify.
+  - destaque: "sematalhos.dev.br"
+  alt: "Slide 4 de 4: \"Dev Raiz: 5 guias práticos de C#, .NET e SQL para treinar com a IA desligada.\" Preço de lançamento: R$ 37 com o cupom DEVRAIZ, até 18/12; depois, R$ 47. Pagamento único, com garantia de 7 dias pela Kiwify. Endereço: sematalhos.dev.br."
+instagram: |
+  Semana de lançamento do Dev Raiz.
+
+  São 5 guias práticos de C#, .NET e SQL para treinar o que nenhuma IA aprende por você: ler um erro, montar uma API, escrever SQL, entender HTTP e resolver lógica sob pressão. Arrasta para ver o que cada guia treina e o que vem no pacote.
+
+  Até 18/12, o cupom DEVRAIZ deixa por R$ 37. Depois, volta para R$ 47.
+
+  O link está no perfil.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Esta é a semana de lançamento do Dev Raiz.
+
+  São 5 guias práticos de C#, .NET e SQL, com uma regra de ouro: IA desligada durante o treino, só a documentação oficial. Debugging com stack trace e git bisect, uma API REST montada em 7 passos, SQL com um laboratório de 1 milhão de linhas, um servidor HTTP escrito do zero e 20 exercícios de entrevista com testes. No documento, o que cada guia treina e o que vem no pacote.
+
+  Não é contra IA. É para saber conferir o que ela entrega, seja num code review, num incidente ou numa entrevista ao vivo.
+
+  Até 18/12, o cupom DEVRAIZ deixa por R$ 37 (depois, R$ 47): https://sematalhos.dev.br
+
+  #dotnet #csharp #backend

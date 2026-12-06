@@ -1,0 +1,55 @@
+# Quarta 09/12: resposta do D13 (formato PR na segunda: a resposta é "pede mudança")
+# Pauta: D13 · Guia 3 · COUNT(*) no LEFT JOIN. Resposta B (conferido no PostgreSQL 16):
+# o COUNT(*) conta a linha que o LEFT JOIN cria; COUNT(p.id) ignora o NULL e dá 0.
+# Semana 3 (lançamento): termina citando o Guia 3 e com o link. AMOSTRA só no Instagram
+# de quarta, porque a sexta é post de venda.
+
+tipo: resposta
+data: '2026-12-09'
+semana: 3
+saida: posts/2026-12/resposta-03
+numero: 3
+resposta: pede mudança
+sub: "Com o `LEFT JOIN`, o Hugo ganha uma linha com o pedido em `NULL`, e o `COUNT(*)` conta essa linha: !1!."
+codigo: |-
+  SELECT c.nome, COUNT(p.id) AS pedidos
+  FROM clientes c
+  LEFT JOIN pedidos p ON p.cliente_id = c.id
+  GROUP BY c.id, c.nome;
+destacar: [1]
+notas:
+  1: "↑ COUNT(p.id) ignora o NULL"
+final:
+- "`COUNT(*)` conta linhas. `COUNT(p.id)` conta pedidos: o Hugo fica com 0."
+- "Quem já comprou não muda. Só quem nunca comprou estava errado."
+linguagem: sql
+csharp: false
+csharp_motivo: conferido no PostgreSQL 16
+alt: >-
+  Resposta do desafio #3: pede mudança. Com o LEFT JOIN, o Hugo ganha uma linha com o
+  pedido em NULL, e o COUNT(*) conta essa linha: 1. Abaixo, a consulta corrigida, com a
+  linha SELECT c.nome, COUNT(p.id) AS pedidos destacada e a nota "COUNT(p.id) ignora o
+  NULL". Texto final: COUNT(*) conta linhas, COUNT(p.id) conta pedidos e o Hugo fica
+  com 0; quem já comprou não muda, só quem nunca comprou estava errado.
+instagram: |
+  Resposta: pede mudança.
+
+  Com o LEFT JOIN, o Hugo ganha uma linha com os campos do pedido em NULL. O COUNT(*) conta linhas, então ele aparece com 1 pedido sem nunca ter comprado.
+
+  A correção é contar uma coluna do pedido: COUNT(p.id) ignora o NULL e mostra o certo, 0.
+
+  Esse é um dos detalhes que o Guia 3 treina. O link está no perfil.
+
+  Quer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direct.
+
+  #sql #backend #dotnet
+linkedin: |
+  Resposta do desafio de segunda: eu pediria mudança.
+
+  O LEFT JOIN cria uma linha para o Hugo com os campos do pedido em NULL. COUNT(*) conta linhas, não pedidos, então ele aparece com 1. Com COUNT(p.id), o NULL é ignorado e o relatório mostra o certo: 0.
+
+  É o tipo de erro que passa no teste rápido, porque todo cliente que já comprou continua com o número certo. Só quem nunca comprou fica errado, e era justamente esse grupo que o PR queria mostrar. Na revisão, eu sempre pergunto o que acontece com a linha que o LEFT JOIN cria.
+
+  Esse é um dos detalhes que o Guia 3 treina. https://sematalhos.dev.br
+
+  #sql #backend #dotnet
