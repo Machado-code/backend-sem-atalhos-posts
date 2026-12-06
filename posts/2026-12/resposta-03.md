@@ -24,7 +24,7 @@ Quer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direc
 
 Resposta do desafio de segunda: eu pediria mudança.
 
-O LEFT JOIN cria uma linha para o Hugo com os campos do pedido em NULL. COUNT(*) conta linhas, não pedidos, então ele aparece com 1. Com COUNT(p.id), o NULL é ignorado e o relatório mostra o certo: 0.
+O LEFT JOIN cria uma linha para o Hugo com os campos do pedido em NULL. COUNT(*) conta linhas, não pedidos, então ele aparece com 1. Contando uma coluna do pedido, como o id, o NULL é ignorado e o relatório mostra o certo: 0.
 
 É o tipo de erro que passa no teste rápido, porque todo cliente que já comprou continua com o número certo. Só quem nunca comprou fica errado, e era justamente esse grupo que o PR queria mostrar. Na revisão, eu sempre pergunto o que acontece com a linha que o LEFT JOIN cria.
 
