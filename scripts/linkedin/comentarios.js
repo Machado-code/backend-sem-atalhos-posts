@@ -3,6 +3,7 @@
 // ferramenta javascript_tool: cole este arquivo inteiro e, no fim, chame
 //   await semAtalhos.pendentes()
 //   await semAtalhos.responder([{ para: "Nome", texto: "..." }], { ensaio: true })
+// Uma função por chamada: a ferramenta corta cada chamada em 45 s.
 //
 // pendentes(): carrega todos os comentários e respostas e devolve, em poucas
 //   linhas, só os que ainda não têm resposta do autor do post depois deles.
@@ -52,20 +53,29 @@
     return itens;
   };
 
+  // a javascript_tool corta cada chamada em 45 s: o carregamento para em 30 s (a
+  // próxima chamada continua de onde parou) e só acontece uma vez por página
+  let carregado = 0;
   const carregar = async () => {
+    if (carregado) return carregado;
+    const fim = Date.now() + 30000;
     let antes = -1, iguais = 0;
-    for (let i = 0; i < 60 && iguais < 3; i++) {
+    while (iguais < 3 && Date.now() < fim) {
       [...document.querySelectorAll('button, [role="button"]')]
         .filter(b => /^(Carregar mais comentários|Ver respostas anteriores|Ver mais respostas|Carregar mais respostas|Carregar respostas anteriores)/.test((b.innerText || '').trim()))
         .forEach(b => b.click());
       // a página rola dentro do <main>; chegar ao fim dele carrega os próximos comentários
+      // (sobe um pouco e volta ao fim, para a página perceber a rolagem)
       const rolagem = document.querySelector('main#workspace') || document.scrollingElement;
+      rolagem.scrollTop = Math.max(0, rolagem.scrollHeight - rolagem.clientHeight * 2);
+      await espera(300);
       rolagem.scrollTop = rolagem.scrollHeight;
-      await espera(1500);
+      await espera(1200);
       const n = document.querySelectorAll(OPCOES).length;
       iguais = n === antes ? iguais + 1 : 0;
       antes = n;
     }
+    if (iguais >= 3) carregado = antes;
     return antes;
   };
 
@@ -81,7 +91,8 @@
     });
     const linhas = saida.map(i =>
       (i.resposta ? `↳ ${i.nome} (no fio de ${i.topo.nome})` : i.nome) + ` [${i.tempo}]: ` + limpo(i.texto).slice(0, 300));
-    return `${total} comentários no post, ${saida.length} sem resposta do autor\n` + linhas.join('\n');
+    const aviso = carregado ? '' : ' (ainda carregando: chame pendentes() de novo)';
+    return `${total} comentários no post${aviso}, ${saida.length} sem resposta do autor\n` + linhas.join('\n');
   };
 
   const achar = (para, trecho) => {
@@ -92,7 +103,12 @@
   const respondido = (frag) => ler().some(i => i.autor && i.texto.includes(frag));
 
   const responder = async (lista, { ensaio = false } = {}) => {
-    await carregar();
+    if (lista.length > 6) return 'ERRO no máximo 6 respostas por chamada (limite de tempo da ferramenta)';
+    if (!carregado) {
+      await carregar();
+      return carregado ? 'Comentários carregados; chame responder() de novo para publicar.'
+        : 'Ainda carregando os comentários; chame responder() de novo.';
+    }
     const res = [];
     for (const { para, trecho, texto } of lista) {
       const alvo = achar(para, trecho);
@@ -126,7 +142,6 @@
       }
       enviar.click(); await espera(2500);
       res.push(respondido(frag) ? `publicado: ${para}` : `ERRO ${para}: enviei, mas não achei a resposta no post`);
-      await espera(1000);
     }
     return res.join('\n');
   };

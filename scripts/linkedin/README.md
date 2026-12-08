@@ -20,6 +20,11 @@ gastando pouco: nada de capturas de tela e só os comentários novos.
    ```
    Com `{ ensaio: true }` no segundo argumento, ele escreve, confere e apaga, sem enviar.
    No fim, cada linha diz `publicado` ou o erro daquele comentário.
+   A `javascript_tool` corta cada chamada em 45 s, então: uma função por chamada, `pendentes()`
+   antes de `responder()` na mesma aba (ela deixa os comentários carregados) e no máximo
+   6 respostas por vez (com mais, divida em lotes na mesma aba, sem recarregar a página).
+   Se uma chamada estourar o tempo, o script continua rodando na página: antes de repetir,
+   espere uns 20 s e confira com `pendentes()` o que já saiu. Nunca reenvie sem conferir.
 6. Feche a aba.
 
 O script só lê o texto visível dos comentários e clica em "Responder"; não guarda nada.
