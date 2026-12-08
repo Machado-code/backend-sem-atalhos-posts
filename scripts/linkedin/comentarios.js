@@ -2,11 +2,13 @@
 // Roda na página do post (linkedin.com/feed/update/...), já logada, pela
 // ferramenta javascript_tool: cole este arquivo inteiro e, no fim, chame
 //   await semAtalhos.pendentes()
+//   semAtalhos.mais()          (o resto da lista, quando ela não coube)
 //   await semAtalhos.responder([{ para: "Nome", texto: "..." }], { ensaio: true })
 // Uma função por chamada: a ferramenta corta cada chamada em 45 s.
 //
 // pendentes(): carrega todos os comentários e respostas e devolve, em poucas
-//   linhas, só os que ainda não têm resposta do autor do post depois deles.
+//   linhas, só os que ainda não têm resposta do autor do post depois deles
+//   (respostas entre outras pessoas ficam de fora).
 // responder(lista, { ensaio }): para cada item, abre "Responder" no comentário
 //   da pessoa (use "trecho" quando ela tiver mais de um comentário), escreve o
 //   texto e envia. Com ensaio: true, escreve, confere e apaga, sem enviar.
@@ -35,21 +37,41 @@
   const TEMPO = /^(agora|\d+\s*(s|min|h|d|sem|m|a))$/;
   const LIXO = /^(·|Seguir|Seguir .*|Autor|Premium|Usuário verificado|Exibir tradução|… mais|mais|\(editado\)|Responder|Gostei|\d+|\d+ reaç(ão|ões)|.*impressões)$/;
 
+  // o LinkedIn às vezes desenha o mesmo comentário duas vezes: o número do comentário
+  // (no fim do componentkey) identifica cada um
+  const idDe = b => {
+    let e = b;
+    while (e && !/^CommentComponentReference/.test((e.getAttribute && e.getAttribute('componentkey')) || '')) e = e.parentElement;
+    return e ? (e.getAttribute('componentkey').match(/(\d+)\)?$/) || [])[1] || '' : '';
+  };
+
+  // idade em minutos a partir do "8 min", "5 h", "2 d"... do LinkedIn
+  const UNIDADE = { s: 0, min: 1, h: 60, d: 1440, sem: 10080, m: 43200, a: 525600 };
+  const idade = tempo => {
+    const m = tempo.match(/^(\d+)\s*(s|min|h|d|sem|m|a)$/);
+    return m ? Number(m[1]) * UNIDADE[m[2]] : 0;
+  };
+
   const ler = () => {
-    const itens = [...document.querySelectorAll(OPCOES)].map(b => {
+    const todos = [...document.querySelectorAll(OPCOES)].map((b, ordem) => {
       const c = caixa(b);
       if (!c) return null; // comentário ainda sem conteúdo na tela
-      const nome = b.getAttribute('aria-label').replace('Ver mais opções para o comentário de ', '').replace(/\.$/, '');
-      const linhas = c.innerText.split('\n').map(s => s.trim()).filter(Boolean);
+      // NFKC: nomes escritos com letras "estilizadas" (𝕮𝖑𝖆𝖚𝖉𝖎𝖔) viram letras comuns
+      const nome = b.getAttribute('aria-label').replace('Ver mais opções para o comentário de ', '').replace(/\.$/, '').normalize('NFKC');
+      const linhas = c.innerText.normalize('NFKC').split('\n').map(s => s.trim()).filter(Boolean);
       const autor = linhas.includes('Autor');
       const t = linhas.findIndex(s => TEMPO.test(s));
+      const tempo = t >= 0 ? linhas[t] : '';
       const corpo = (t >= 0 ? linhas.slice(t + 1) : linhas).filter(s => !LIXO.test(s));
       // a primeira linha depois do tempo é o cargo da pessoa
-      return { nome, autor, tempo: t >= 0 ? linhas[t] : '', texto: corpo.slice(1).join(' '), c, x: avatar(c) };
+      return { id: idDe(b) || 'sem-id-' + ordem, ordem, nome, autor, tempo, idade: idade(tempo),
+        texto: corpo.slice(1).join(' '), c, x: avatar(c) };
     }).filter(Boolean);
-    const base = Math.min(...itens.map(i => i.x).filter(x => x > 0));
-    let topo = null;
-    itens.forEach(i => { i.resposta = i.x > base + 15; if (!i.resposta) topo = i; i.topo = topo; });
+    const base = Math.min(...todos.map(i => i.x).filter(x => x > 0));
+    // cópias repetidas: vale a primeira
+    const vistos = new Set();
+    const itens = todos.filter(i => !vistos.has(i.id) && vistos.add(i.id));
+    itens.forEach(i => { i.resposta = i.x > base + 15; });
     return itens;
   };
 
@@ -80,19 +102,36 @@
   };
 
   const pendentes = async () => {
-    const total = await carregar();
+    await carregar();
     const itens = ler();
-    const fios = new Map();
-    itens.forEach(i => { if (!fios.has(i.topo)) fios.set(i.topo, []); fios.get(i.topo).push(i); });
-    const saida = [];
-    fios.forEach(fio => {
-      const ultimo = fio.map(i => i.autor).lastIndexOf(true);
-      fio.slice(ultimo + 1).filter(i => !i.autor).forEach(i => saida.push(i));
+    // A ordem na página não é confiável (o LinkedIn repete e embaralha partes da lista),
+    // então nada de reconstruir os fios. Toda resposta do autor começa com a menção a quem
+    // ele respondeu; um comentário está respondido se houver uma resposta do autor com o
+    // nome da pessoa no começo, feita depois dele (idade menor ou igual).
+    const nomes = [...new Set(itens.filter(i => !i.autor).map(i => i.nome))].sort((a, b) => b.length - a.length);
+    const saida = itens.filter(i => {
+      if (i.autor) return false;
+      // resposta que começa mencionando outra pessoa é conversa entre outros
+      if (i.resposta && nomes.some(n => n !== i.nome && i.texto.startsWith(n))) return false;
+      return !itens.some(r => r.autor && r.texto.startsWith(i.nome) && r.idade <= i.idade);
     });
     const linhas = saida.map(i =>
-      (i.resposta ? `↳ ${i.nome} (no fio de ${i.topo.nome})` : i.nome) + ` [${i.tempo}]: ` + limpo(i.texto).slice(0, 300));
+      (i.resposta ? `↳ ${i.nome}` : i.nome) + ` [${i.tempo}]: ` + limpo(i.texto).slice(0, 300));
     const aviso = carregado ? '' : ' (ainda carregando: chame pendentes() de novo)';
-    return `${total} comentários no post${aviso}, ${saida.length} sem resposta do autor\n` + linhas.join('\n');
+    resto = linhas;
+    return `${itens.length} comentários no post${aviso}, ${saida.length} sem resposta do autor\n` + mais();
+  };
+
+  // a resposta da ferramenta corta textos longos: a lista sai em partes de até ~900 caracteres
+  let resto = [];
+  const mais = () => {
+    const parte = [];
+    let tam = 0;
+    while (resto.length && (tam + resto[0].length < 900 || !parte.length)) {
+      tam += resto[0].length;
+      parte.push(resto.shift());
+    }
+    return parte.join('\n') + (resto.length ? `\n(faltam ${resto.length}: chame semAtalhos.mais())` : '');
   };
 
   const achar = (para, trecho) => {
@@ -119,9 +158,9 @@
       const primeiro = para.split(' ')[0];
       const ed = [...document.querySelectorAll('div[contenteditable="true"]')]
         .filter(d => alvo.c.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING)
-        .find(d => d.innerText.includes(primeiro));
+        .find(d => d.innerText.normalize('NFKC').includes(primeiro));
       if (!ed) { res.push(`ERRO ${para}: caixa de resposta não abriu`); continue; }
-      if (ed.innerText.trim().length > para.length + 3) { res.push(`ERRO ${para}: caixa já tinha texto`); continue; }
+      if (ed.innerText.normalize('NFKC').trim().length > para.length + 3) { res.push(`ERRO ${para}: caixa já tinha texto`); continue; }
       ed.focus();
       const sel = getSelection(), r = document.createRange();
       r.selectNodeContents(ed); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
@@ -146,6 +185,6 @@
     return res.join('\n');
   };
 
-  window.semAtalhos = { pendentes, responder };
+  window.semAtalhos = { pendentes, mais, responder };
   return 'semAtalhos pronto';
 })();
