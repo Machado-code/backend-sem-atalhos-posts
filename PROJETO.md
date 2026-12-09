@@ -11,8 +11,12 @@ em até 30 dias, com o mínimo de trabalho manual.
 - Claude (claude.ai): página de vendas, posts, legendas e imagens; tarefa semanal
   (domingo 17h37) que cria RASCUNHOS no Buffer e mostra a semana ao Matheus. Só agenda
   depois que ele escreve "aprovo"; nunca publica direto.
-- Matheus: revisa a semana e responde "aprovo" (ou pede mudanças); responde comentários.
-  Sem rosto e sem voz nos posts, para não gerar demanda.
+- Matheus: revisa a semana e responde "aprovo" (ou pede mudanças); aprova as respostas a
+  comentários. Sem rosto e sem voz nos posts, para não gerar demanda.
+- Comentários: tarefa "Comentários do Sem Atalhos" (todo dia 8h37, 12h37 e 18h37) lê os 3
+  posts mais recentes do LinkedIn e do Instagram com `scripts/linkedin` e
+  `scripts/instagram` e manda as respostas prontas; só publica com o "aprovo" dele.
+  Estilo: tom leve, primeira pessoa, sem diminutivos, sem devolver pergunta.
 - Escritório: tarefas de código pedidas em `inbox/` (rodar e conferir C#, ferramentas).
   Papel, rotina e limites em `ESCRITORIO.md`.
 
@@ -25,6 +29,9 @@ em até 30 dias, com o mínimo de trabalho manual.
 
 ## Stack
 - Venda e entrega: Kiwify.
+- Navegador (desde 09/12): perfil "Sem Atalhos" do Chrome com a extensão Claude in Chrome,
+  logado no LinkedIn do Matheus e no @sematalhos.dev. É o navegador de todas as automações
+  do projeto, sem precisar perguntar qual Chrome usar. A Kiwify não está logada nele.
 - Publicação: Buffer gratuito com o Instagram @sematalhos.dev e o LinkedIn pessoal do
   Matheus (perfil Matheus F. Machado), com o mesmo fluxo de rascunho e "aprovo";
   sobra 1 canal livre.
