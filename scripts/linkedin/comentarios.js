@@ -37,14 +37,6 @@
   const TEMPO = /^(agora|\d+\s*(s|min|h|d|sem|m|a))$/;
   const LIXO = /^(·|Seguir|Seguir .*|Autor|Premium|Usuário verificado|Exibir tradução|… mais|mais|\(editado\)|Responder|Gostei|\d+|\d+ reaç(ão|ões)|.*impressões)$/;
 
-  // o LinkedIn às vezes desenha o mesmo comentário duas vezes: o número do comentário
-  // (no fim do componentkey) identifica cada um
-  const idDe = b => {
-    let e = b;
-    while (e && !/^CommentComponentReference/.test((e.getAttribute && e.getAttribute('componentkey')) || '')) e = e.parentElement;
-    return e ? (e.getAttribute('componentkey').match(/(\d+)\)?$/) || [])[1] || '' : '';
-  };
-
   // idade em minutos a partir do "8 min", "5 h", "2 d"... do LinkedIn
   const UNIDADE = { s: 0, min: 1, h: 60, d: 1440, sem: 10080, m: 43200, a: 525600 };
   const idade = tempo => {
@@ -64,8 +56,11 @@
       const tempo = t >= 0 ? linhas[t] : '';
       const corpo = (t >= 0 ? linhas.slice(t + 1) : linhas).filter(s => !LIXO.test(s));
       // a primeira linha depois do tempo é o cargo da pessoa
-      return { id: idDe(b) || 'sem-id-' + ordem, ordem, nome, autor, tempo, idade: idade(tempo),
-        texto: corpo.slice(1).join(' '), c, x: avatar(c) };
+      const texto = corpo.slice(1).join(' ');
+      // o LinkedIn às vezes desenha o mesmo comentário duas vezes: autor + texto identificam
+      // cada um (o número do comentário não serve: uma resposta recém-enviada fica dentro do
+      // componente do comentário respondido e herdaria o número dele)
+      return { id: nome + '|' + texto, ordem, nome, autor, tempo, idade: idade(tempo), texto, c, x: avatar(c) };
     }).filter(Boolean);
     const base = Math.min(...todos.map(i => i.x).filter(x => x > 0));
     // cópias repetidas: vale a primeira
