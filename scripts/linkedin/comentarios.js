@@ -1,10 +1,12 @@
 // Comentários de um post do LinkedIn, lidos e respondidos pelo Claude in Chrome.
 // Roda na página do post (linkedin.com/feed/update/...), já logada, pela
 // ferramenta javascript_tool: cole este arquivo inteiro e, no fim, chame
-//   await semAtalhos.pendentes()
-//   semAtalhos.mais()          (o resto da lista, quando ela não coube)
-//   await semAtalhos.responder([{ para: "Nome", texto: "..." }], { ensaio: true })
-// Uma função por chamada: a ferramenta corta cada chamada em 45 s.
+//   semAtalhos.iniciar(semAtalhos.pendentes)
+//   semAtalhos.iniciar(semAtalhos.responder, [{ para: "Nome", texto: "..." }], { ensaio: true })
+// e, a cada ~20 s, semAtalhos.resultado até não ser mais "rodando..." (semAtalhos.mais()
+// traz o resto de uma lista longa). Tudo roda em segundo plano na página: a ferramenta
+// corta cada chamada em 45 s, e com a janela do Chrome sem foco os tempos de espera da
+// página ficam 2 a 3 vezes mais lentos.
 //
 // pendentes(): carrega todos os comentários e respostas e devolve, em poucas
 //   linhas, só os que ainda não têm resposta do autor do post depois deles
@@ -70,12 +72,11 @@
     return itens;
   };
 
-  // a javascript_tool corta cada chamada em 45 s: o carregamento para em 30 s (a
-  // próxima chamada continua de onde parou) e só acontece uma vez por página
+  // o carregamento acontece uma vez por página e para em 2 min, no máximo
   let carregado = 0;
   const carregar = async () => {
     if (carregado) return carregado;
-    const fim = Date.now() + 30000;
+    const fim = Date.now() + 120000;
     let antes = -1, iguais = 0;
     while (iguais < 3 && Date.now() < fim) {
       [...document.querySelectorAll('button, [role="button"]')]
@@ -92,7 +93,7 @@
       iguais = n === antes ? iguais + 1 : 0;
       antes = n;
     }
-    if (iguais >= 3) carregado = antes;
+    if (iguais >= 3) carregado = antes || -1; // -1: post sem comentários
     return antes;
   };
 
@@ -137,12 +138,8 @@
   const respondido = (frag) => ler().some(i => i.autor && i.texto.includes(frag));
 
   const responder = async (lista, { ensaio = false } = {}) => {
-    if (lista.length > 6) return 'ERRO no máximo 6 respostas por chamada (limite de tempo da ferramenta)';
-    if (!carregado) {
-      await carregar();
-      return carregado ? 'Comentários carregados; chame responder() de novo para publicar.'
-        : 'Ainda carregando os comentários; chame responder() de novo.';
-    }
+    await carregar();
+    if (!carregado) return 'ERRO os comentários não terminaram de carregar; rode de novo';
     const res = [];
     for (const { para, trecho, texto } of lista) {
       const alvo = achar(para, trecho);
@@ -180,6 +177,13 @@
     return res.join('\n');
   };
 
-  window.semAtalhos = { pendentes, mais, responder };
+  // roda em segundo plano: a chamada volta na hora e o resultado fica em semAtalhos.resultado
+  const iniciar = (fn, ...args) => {
+    window.semAtalhos.resultado = 'rodando...';
+    fn(...args).then(r => { window.semAtalhos.resultado = r; }, e => { window.semAtalhos.resultado = 'ERRO ' + e.message; });
+    return 'iniciado';
+  };
+
+  window.semAtalhos = { pendentes, mais, responder, iniciar, resultado: '' };
   return 'semAtalhos pronto';
 })();
