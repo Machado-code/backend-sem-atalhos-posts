@@ -46,6 +46,8 @@
     return m ? Number(m[1]) * UNIDADE[m[2]] : 0;
   };
 
+  const perfilDe = h => ((h || '').match(/\/in\/([^/?#]+)/) || [])[1] || '';
+
   const ler = () => {
     const todos = [...document.querySelectorAll(OPCOES)].map((b, ordem) => {
       const c = caixa(b);
@@ -62,7 +64,12 @@
       // o LinkedIn às vezes desenha o mesmo comentário duas vezes: autor + texto identificam
       // cada um (o número do comentário não serve: uma resposta recém-enviada fica dentro do
       // componente do comentário respondido e herdaria o número dele)
-      return { id: nome + '|' + texto, ordem, nome, autor, tempo, idade: idade(tempo), texto, c, x: avatar(c) };
+      // perfil: o endereço /in/... de quem comentou, que não muda quando a pessoa troca o nome
+      // exibido; mencoes: os perfis marcados no texto (a menção de uma resposta)
+      const perfis = [...c.querySelectorAll('a[href*="/in/"]')].map(a => perfilDe(a.getAttribute('href'))).filter(Boolean);
+      const perfil = perfis[0] || '';
+      const mencoes = [...new Set(perfis.filter(x => x !== perfil))];
+      return { id: nome + '|' + texto, ordem, nome, perfil, mencoes, autor, tempo, idade: idade(tempo), texto, c, x: avatar(c) };
     }).filter(Boolean);
     const base = Math.min(...todos.map(i => i.x).filter(x => x > 0));
     // cópias repetidas: vale a primeira
@@ -101,15 +108,19 @@
     await carregar();
     const itens = ler();
     // A ordem na página não é confiável (o LinkedIn repete e embaralha partes da lista),
-    // então nada de reconstruir os fios. Toda resposta do autor começa com a menção a quem
-    // ele respondeu; um comentário está respondido se houver uma resposta do autor com o
-    // nome da pessoa no começo, feita depois dele (idade menor ou igual).
+    // então nada de reconstruir os fios. Toda resposta do autor começa marcando a pessoa
+    // respondida. Às vezes a marcação vira link para o perfil (/in/..., que não muda quando
+    // a pessoa troca o nome exibido), às vezes fica só o nome no começo do texto. Um
+    // comentário está respondido se houver uma resposta do autor com o perfil OU o nome
+    // atual da pessoa, feita depois dele (idade menor ou igual).
+    const meuPerfil = (itens.find(i => i.autor) || {}).perfil;
     const nomes = [...new Set(itens.filter(i => !i.autor).map(i => i.nome))].sort((a, b) => b.length - a.length);
     const saida = itens.filter(i => {
       if (i.autor) return false;
-      // resposta que começa mencionando outra pessoa é conversa entre outros
+      // resposta que marca outra pessoa (que não o autor) é conversa entre outros
+      if (i.resposta && i.mencoes.some(m => m !== meuPerfil)) return false;
       if (i.resposta && nomes.some(n => n !== i.nome && i.texto.startsWith(n))) return false;
-      return !itens.some(r => r.autor && r.texto.startsWith(i.nome) && r.idade <= i.idade);
+      return !itens.some(r => r.autor && (r.mencoes.includes(i.perfil) || r.texto.startsWith(i.nome)) && r.idade <= i.idade);
     });
     const linhas = saida.map(i =>
       (i.resposta ? `↳ ${i.nome}` : i.nome) + ` [${i.tempo}]: ` + limpo(i.texto).slice(0, 300));
