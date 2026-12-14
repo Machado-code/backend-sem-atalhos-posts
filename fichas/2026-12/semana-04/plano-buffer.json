@@ -1,0 +1,84 @@
+[
+  {
+    "ficha": "fichas/2026-12/semana-04/seg-D17.yaml",
+    "data": "2026-12-14",
+    "tipo": "desafio",
+    "formato": "a-d",
+    "instagram": {
+      "dueAt": "2026-12-14T19:00:00-03:00",
+      "texto": "Seu servidor manda o texto cortado e com um caractere quebrado no fim. Por quê?\n\nO texto tem 28 caracteres. Quantos bytes ele ocupa em UTF-8?\n\nA) 28\nB) 31\nC) 56\nD) 29\n\nComenta só a letra. Na quarta eu mostro, com o cronômetro correndo.\n\n#dotnet #csharp #backend",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/desafio-04.png",
+          "alt": "Desafio da semana #4: \"O que esse código imprime?\" O texto tem 28 caracteres. Quantos bytes ele ocupa? Trecho de C#: using System.Text; var corpo = \"Olá do servidor feito à mão!\"; Console.WriteLine(corpo.Length), com o comentário 28; e Console.WriteLine(Encoding.UTF8.GetBytes(corpo).Length), com o comentário \"?\". Alternativas: A) 28, B) 31, C) 56 e D) 29. Abaixo: \"Comente só a letra. A resposta sai na quarta.\""
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-14T08:30:00-03:00",
+      "texto": "Seu servidor manda o texto cortado e com um caractere quebrado no fim. Por quê?\n\nIsso aparece em quem monta resposta HTTP na mão: num socket, num middleware, num proxy ou num teste de integração. O cabeçalho Content-Length diz quantos bytes o corpo tem, e o cliente lê exatamente essa quantidade. Se o número estiver errado, a resposta chega incompleta e o servidor não registra erro nenhum.\n\nO texto da imagem tem 28 caracteres. Quantos bytes ele ocupa em UTF-8?\n\nA, B, C ou D? Responde nos comentários. Na quarta eu mostro, com o cronômetro correndo.\n\n#dotnet #csharp #backend",
+      "asset": {
+        "imagem": "posts/2026-12/desafio-04.png",
+        "alt": "Desafio da semana #4: \"O que esse código imprime?\" O texto tem 28 caracteres. Quantos bytes ele ocupa? Trecho de C#: using System.Text; var corpo = \"Olá do servidor feito à mão!\"; Console.WriteLine(corpo.Length), com o comentário 28; e Console.WriteLine(Encoding.UTF8.GetBytes(corpo).Length), com o comentário \"?\". Alternativas: A) 28, B) 31, C) 56 e D) 29. Abaixo: \"Comente só a letra. A resposta sai na quarta.\""
+      }
+    }
+  },
+  {
+    "ficha": "fichas/2026-12/semana-04/qua-D17.yaml",
+    "data": "2026-12-16",
+    "tipo": "reels-cronometro",
+    "formato": null,
+    "instagram": {
+      "dueAt": "2026-12-16T19:00:00-03:00",
+      "texto": "Achou antes do cronômetro?\n\nResposta de segunda: B) 31. São 28 caracteres, mas em UTF-8 \"á\", \"à\" e \"ã\" ocupam 2 bytes cada.\n\nO Content-Length do HTTP é em bytes. Com o Length do texto, o cliente para de ler 3 bytes antes e o \"mão!\" chega cortado, com um caractere quebrado no fim.\n\nEsse é um dos detalhes que o Guia 4 treina. O link está no perfil.\n\nQuer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direct.\n\n#dotnet #csharp #backend",
+      "tipo": "reel",
+      "assets": [
+        {
+          "video": "posts/2026-12/resposta-04.mp4"
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-16T08:30:00-03:00",
+      "texto": "A resposta do desafio de segunda, em 25 segundos: B) 31.\n\nEm UTF-8, letras sem acento ocupam 1 byte, mas \"á\", \"à\" e \"ã\" ocupam 2 cada: são 28 caracteres e 31 bytes. O Content-Length do HTTP é em bytes. Com o Length do texto no cabeçalho, o cliente para de ler 3 bytes antes do fim e o \"mão!\" chega como \"m\" e um caractere quebrado.\n\nO caminho sem IA é o de sempre: rodar, desconfiar do número, pôr um breakpoint e olhar o valor antes de mudar qualquer linha. A correção é medir os bytes que vão de fato para a rede, com o tamanho do array de bytes ou com Encoding.UTF8.GetByteCount.\n\nEsse é um dos detalhes que o Guia 4 treina. https://sematalhos.dev.br\n\nQuanto tempo você levou para achar?\n\n#dotnet #csharp #backend",
+      "asset": {
+        "video": "posts/2026-12/resposta-04-linkedin.mp4"
+      }
+    }
+  },
+  {
+    "ficha": "fichas/2026-12/semana-04/sex-V05.yaml",
+    "data": "2026-12-18",
+    "tipo": "carrossel",
+    "formato": "venda",
+    "instagram": {
+      "dueAt": "2026-12-18T19:00:00-03:00",
+      "texto": "Hoje é o último dia do cupom de lançamento do Dev Raiz.\n\nCom o cupom DEVRAIZ, o pacote sai por R$ 37. A partir de amanhã, volta para R$ 47.\n\nOs desafios que saíram aqui nas últimas semanas vieram dos guias: a porcentagem que dava 0%, o cliente sem pedido que aparecia com 1 e os 28 caracteres que viravam 31 bytes. Arrasta para ver.\n\nO link está no perfil.\n\n#dotnet #csharp #backend",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/venda-05-1.png",
+          "alt": "Slide 1 de 3: \"Último dia do cupom DEVRAIZ.\" Hoje o Dev Raiz sai por R$ 37; amanhã, volta para R$ 47. Três selos: 5 guias, solução .NET pronta e plano de 4 semanas. \"Arrasta para ver de onde saíram os desafios das últimas semanas.\""
+        },
+        {
+          "imagem": "posts/2026-12/venda-05-2.png",
+          "alt": "Slide 2 de 3: \"Os desafios daqui saíram dos guias.\" Nenhum dava erro e todos passariam num teste rápido. 1, a porcentagem que dava 0%: int dividido por int antes do vezes 100 (Guia 1). 2, o cliente sem pedido com 1: o COUNT(*) contando a linha do LEFT JOIN (Guia 3). 3, 28 caracteres e 31 bytes: o Content-Length medido no texto, não nos bytes (Guia 4). Nota: nos guias, você treina achar isso sozinho, com a IA desligada."
+        },
+        {
+          "imagem": "posts/2026-12/venda-05-3.png",
+          "alt": "Slide 3 de 3: \"Dev Raiz: 5 guias práticos de C#, .NET e SQL para treinar com a IA desligada.\" Os guias com o tempo de cada um: Debugging sem IA, 3 a 4 h; API REST em .NET, 6 a 8 h; SQL na mão, 5 a 6 h; Servidor HTTP do zero, 4 a 5 h; Treino para entrevista, 8 a 10 h. Preço: R$ 37 com o cupom DEVRAIZ, só até hoje, 18/12; depois, R$ 47. Pagamento único, com garantia de 7 dias pela Kiwify. Endereço: sematalhos.dev.br."
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-18T08:30:00-03:00",
+      "texto": "Hoje é o último dia do cupom de lançamento do Dev Raiz.\n\nOs desafios que postei aqui nas últimas semanas saíram dos guias: a porcentagem que dava 0% por causa da divisão inteira, o COUNT(*) que mostrava um pedido para quem nunca comprou e o cabeçalho HTTP que media caracteres em vez de bytes. Nenhum dava erro, e todos passariam num teste rápido.\n\nÉ isso que o Dev Raiz treina: 5 guias práticos de C#, .NET e SQL, com a IA desligada durante o treino, para você saber conferir o que ela entrega.\n\nAté hoje, com o cupom DEVRAIZ, sai por R$ 37 (depois, R$ 47): https://sematalhos.dev.br\n\n#dotnet #csharp #backend",
+      "asset": {
+        "documento": "posts/2026-12/venda-05.pdf",
+        "titulo": "Último dia do cupom DEVRAIZ.",
+        "capa": "posts/2026-12/venda-05-1.png"
+      }
+    }
+  }
+]

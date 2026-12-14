@@ -1,0 +1,61 @@
+# Quarta 16/12: resposta do D17 (reels-cronometro)
+# Pauta: D17 · Guia 4 · Caracteres não são bytes. Resposta B) 31.
+# No Reels, o mesmo texto da segunda vira o corpo de uma resposta HTTP: o cabeçalho usa
+# o Length do texto (28) em vez do tamanho em bytes (31). A correção entra antes do
+# ".Length" e troca s por sUtf8, o array de bytes que já estava calculado.
+# Semana 4 (lançamento): termina citando o Guia 4 e com o link. AMOSTRA no Instagram de
+# quarta (semana com Reels e sexta de venda): tela final do modelo e legenda.
+
+tipo: reels-cronometro
+data: '2026-12-16'
+semana: 4
+saida: posts/2026-12/resposta-04
+titulo: "28 caracteres.\nQuantos bytes?"
+sub: ["Responda antes do cronômetro.", "E você, acertou antes?"]
+codigo: |-
+  using System.Text;
+  var s = "Olá do servidor feito à mão!";
+  var sUtf8 = Encoding.UTF8.GetBytes(s);
+  Console.Write("Content-Length: ");
+  Console.WriteLine(s[[.Length]]);
+correcao: "Utf8"
+saida_errada: "Content-Length: *28*"
+saida_certa: "Content-Length: *31*"
+watch: "s.Length  →  *28*"
+legendas:
+- "O cabeçalho HTTP que a IA sugeriu. Parece *certo*."
+- "O corpo tem 31 bytes. O cabeçalho diz *28*."
+- "Breakpoint: s.Length conta *caracteres*."
+- "Em UTF-8, á, à e ã ocupam *2 bytes* cada."
+- "Mede os bytes que vão para a rede. Agora, *31*."
+csharp: true
+alt: >-
+  Reels de 25 segundos, sem voz. Título: "28 caracteres. Quantos bytes?" e um cronômetro
+  correndo. O código C# monta o texto "Olá do servidor feito à mão!", converte para
+  UTF-8 e imprime o cabeçalho Content-Length usando s.Length: sai 28. Um breakpoint
+  mostra s.Length valendo 28 caracteres; em UTF-8, á, à e ã ocupam 2 bytes cada. A
+  correção usa o tamanho do array de bytes e a saída passa a ser Content-Length: 31.
+instagram: |
+  Achou antes do cronômetro?
+
+  Resposta de segunda: B) 31. São 28 caracteres, mas em UTF-8 "á", "à" e "ã" ocupam 2 bytes cada.
+
+  O Content-Length do HTTP é em bytes. Com o Length do texto, o cliente para de ler 3 bytes antes e o "mão!" chega cortado, com um caractere quebrado no fim.
+
+  Esse é um dos detalhes que o Guia 4 treina. O link está no perfil.
+
+  Quer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direct.
+
+  #dotnet #csharp #backend
+linkedin: |
+  A resposta do desafio de segunda, em 25 segundos: B) 31.
+
+  Em UTF-8, letras sem acento ocupam 1 byte, mas "á", "à" e "ã" ocupam 2 cada: são 28 caracteres e 31 bytes. O Content-Length do HTTP é em bytes. Com o Length do texto no cabeçalho, o cliente para de ler 3 bytes antes do fim e o "mão!" chega como "m" e um caractere quebrado.
+
+  O caminho sem IA é o de sempre: rodar, desconfiar do número, pôr um breakpoint e olhar o valor antes de mudar qualquer linha. A correção é medir os bytes que vão de fato para a rede, com o tamanho do array de bytes ou com Encoding.UTF8.GetByteCount.
+
+  Esse é um dos detalhes que o Guia 4 treina. https://sematalhos.dev.br
+
+  Quanto tempo você levou para achar?
+
+  #dotnet #csharp #backend
