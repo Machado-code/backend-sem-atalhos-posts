@@ -130,3 +130,6 @@ em até 30 dias, com o mínimo de trabalho manual.
   gerador: desafio D13 no formato PR na segunda, resposta em imagem na quarta (Guia 3 e
   link) e carrossel de lançamento V03 na sexta, com o cupom DEVRAIZ (R$ 37 até 18/12).
   O Matheus cria o cupom na Kiwify em 09/12.
+- 2026-12-14: semana 4 agendada no Buffer (Instagram e LinkedIn): desafio D17 no formato A–D
+  na segunda, Reels com a resposta na quarta (Guia 4, link e AMOSTRA no Instagram) e V05,
+  último dia do cupom DEVRAIZ, na sexta 18/12.
