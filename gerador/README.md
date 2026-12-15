@@ -38,6 +38,18 @@ topo da ficha, para não ser preciso ler o banco inteiro. O que é criação fic
 `PREENCHER`, e o gerador marca REVISAR enquanto houver algum. Não sobrescreve ficha
 existente sem `--forcar`.
 
+## Checagem semanal (domingo, antes dos rascunhos)
+`metricas <entrada.json>` recebe os números dos posts publicados (um JSON curto montado a
+partir do Buffer, formato no topo de `gerador/metricas.py`), descobre a pauta de cada post
+pela data (semana da Fila e dia), grava o histórico em `pautas/metricas.csv` (rodar de novo
+atualiza, não duplica) e mostra, por canal, os 3 melhores posts, as medianas por formato e
+por tema e o que ficou fora da curva. Com menos de 4 semanas de dados só descreve; a partir
+de 4, diz o formato de desafio e o tema que mais engajam e, se um desafio mais alinhado a
+isso estiver até 5 semanas adiante na Fila, sugere a troca com o comando pronto.
+`trocar-desafio N M` faz essa troca: só as colunas Desafio e Seg, só entre semanas
+pendentes; quarta e sexta ficam onde estão, e desafio de SQL não vai para semana de Reels
+(o Reels roda C#). A troca entra no PR da semana, com o aprovo.
+
 ## Campos comuns
 `tipo`, `formato`, `saida` (caminho sem extensão, ex.: `posts/2026-12/desafio-03`),
 `data` (AAAA-MM-DD do post, para o plano do Buffer), `semana` (número da semana da Fila,
