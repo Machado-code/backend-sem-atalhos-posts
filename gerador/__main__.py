@@ -6,6 +6,8 @@
   python3 -m gerador <ficha.yaml> --quadros 3,9,18.8 prévia do Reels nesses instantes
   python3 -m gerador plano [--semana N]              o que sai na semana (Fila) e as regras dela
   python3 -m gerador esqueleto [--semana N] [--forcar]  as 3 fichas pré-preenchidas pelo banco
+  python3 -m gerador metricas <entrada.json>         checagem semanal: o que dá mais resultado
+  python3 -m gerador trocar-desafio N M              troca o desafio entre as semanas N e M da Fila
 
 Tipos: desafio (a-d, parece-certo, pr, qual-usaria), resposta, reels-cronometro e
 carrossel (passo-a-passo, antes-e-depois, mito-ou-verdade, comparacao, anatomia, bug-real,
@@ -142,6 +144,9 @@ def main(argv):
         else:
             plano.esqueleto(n, forcar="--forcar" in argv)
         return 0
+    if argv[0] in ("metricas", "trocar-desafio"):
+        from . import metricas
+        return metricas.main(argv)
     if argv[0] == "semana":
         return semana(argv[1], so_previa)
     quadros = [float(x) for x in argv[argv.index("--quadros") + 1].split(",")] if "--quadros" in argv else None

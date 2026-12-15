@@ -10,8 +10,13 @@ em até 30 dias, com o mínimo de trabalho manual.
 ## Responsabilidades
 - Claude (claude.ai): página de vendas, posts, legendas e imagens; tarefa semanal
   (domingo 17h37) que cria RASCUNHOS no Buffer e mostra a semana ao Matheus. Só agenda
-  depois que ele escreve "aprovo"; nunca publica direto.
-- Matheus: revisa a semana e responde "aprovo" (ou pede mudanças); aprova as respostas a
+  depois do "aprovo"; nunca publica direto.
+- Checagem semanal (desde 20/12): antes dos rascunhos, a tarefa de domingo roda
+  `python3 -m gerador metricas` com os números do Buffer; com 4 semanas ou mais de dados,
+  puxa para a semana o formato e o tema que mais engajam (troca na Fila, no mesmo PR).
+- Aprovações (desde 15/12): pedidas em opções clicáveis ("Aprovo" / "Quero ajustes"),
+  sem ele precisar digitar; onde a tarefa não tiver opções, vale a resposta escrita.
+- Matheus: revisa a semana e aprova (ou pede mudanças); aprova as respostas a
   comentários. Sem rosto e sem voz nos posts, para não gerar demanda.
 - Comentários: tarefa "Comentários do Sem Atalhos" (todo dia 8h37, 12h37 e 18h37) lê os 3
   posts mais recentes do LinkedIn e do Instagram com `scripts/linkedin` e
