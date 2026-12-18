@@ -104,6 +104,8 @@ grátis (automação do NicoChat). Para puxar esses comentários:
 - Números de desempenho sempre como "no teste do guia"; nunca como garantia.
 - Desafios C# D00 a D10, D17, D20 e D21 rodados pelo escritório em 23/11 (.NET 8, 9 e 10):
   todos batem com a resposta marcada. Detalhes em `outbox/2026-11-19-conferir-desafios-csharp.md`.
+- Desafios de SQL D26 a D28 conferidos no PostgreSQL 16 em 18/12. O C# do D29 é conferido pelo
+  GitHub Actions no PR da semana em que ele sair.
 - Posts em PT-BR, 1ª pessoa, no máximo 3 hashtags (#dotnet #csharp #backend ou #sql).
 - Visual: o da página (papel quadriculado, tinta azul-marinho, caneta vermelha, marca-texto
   amarelo, fontes DejaVu Sans Mono e DejaVu Serif). Topo com "sem/atalhos" e o nome do
@@ -126,7 +128,7 @@ de segunda mais próximo que ainda não saiu no último mês, e diz isso no resu
 | 2 | D01 | Parece certo | Reels | V01 | agendado |
 | 3 | D13 | PR | Imagem | V03 | agendado |
 | 4 | D17 | A–D | Reels | V05 | agendado |
-| 5 | D02 | Qual você usaria? | Imagem | T09 · Passo a passo | pendente |
+| 5 | D26 | PR | Imagem | T09 · Passo a passo | pendente |
 | 6 | D20 | Parece certo | Reels | Humor leve | pendente |
 | 7 | D03 | PR | Imagem | T10 · Antes e depois | pendente |
 | 8 | D11 | Qual você usaria? | Reels | V04 | pendente |
@@ -148,6 +150,14 @@ de segunda mais próximo que ainda não saiu no último mês, e diz isso no resu
 | 24 | D23 | Parece certo | Reels | Dev Raiz responde (sem pergunta real: Humor leve) | pendente |
 | 25 | D24 | Qual você usaria? | Imagem | T14 · Passo a passo | pendente |
 | 26 | D25 | PR | Reels | T15 · Comparação | pendente |
+| 27 | D02 | Qual você usaria? | Imagem | Dev Raiz responde (sem pergunta real: Humor leve) | pendente |
+| 28 | D29 | A–D | Reels | Humor com lição | pendente |
+| 29 | D27 | Parece certo | Imagem | Bug real (tema livre: um incidente clássico de SQL) | pendente |
+| 30 | D28 | Qual você usaria? | Imagem | Humor leve | pendente |
+
+Semanas 27 a 30 (18/12): pautas novas a partir da análise das 4 primeiras semanas (desafio
+de SQL e formato PR foram o que mais rendeu no LinkedIn). A semana 30 fica com Imagem na
+quarta porque o Reels roda C# e o D28 é SQL.
 
 ---
 
@@ -489,6 +499,65 @@ for (int i = 0; i < n; i++)
 - Alternativas: A) O(n) · B) O(n²) · C) O(log n) · D) O(1)
 - Resposta: **B**
 - Explicação: cada `+=` copia a string inteira. Use `StringBuilder` ou monte um `char[]`.
+
+### D26 · Guia 3 · O Hugo sumiu de novo
+- Gancho: O PR só queria tirar os cancelados do relatório. Levou o Hugo junto.
+```sql
+SELECT c.nome, COUNT(p.id) AS pedidos
+FROM clientes c
+LEFT JOIN pedidos p ON p.cliente_id = c.id
+WHERE p.status <> 'cancelado'
+GROUP BY c.id, c.nome;
+```
+- Pergunta: o Hugo nunca fez um pedido. O que aparece para ele?
+- Alternativas: A) 0 · B) 1 · C) Ele some do relatório · D) Erro
+- Resposta: **C** (conferido no PostgreSQL 16)
+- Explicação: para o Hugo, `p.status` é `NULL`, e `NULL <> 'cancelado'` não dá verdadeiro: o `WHERE` descarta a linha e o `LEFT JOIN` vira um `JOIN` comum. Correção: o filtro do pedido vai no `ON` (`LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.status <> 'cancelado'`), e o Hugo volta com 0. Continuação do D13 (o desafio de 07/12).
+
+### D27 · Guia 3 · O NOT IN que volta vazio
+- Gancho: A consulta de "quem nunca comprou" roda sem erro e não acha ninguém.
+```sql
+-- pedidos tem 1 pedido de balcão,
+-- com cliente_id NULL
+SELECT nome FROM clientes
+WHERE id NOT IN (
+  SELECT cliente_id FROM pedidos
+);
+```
+- Pergunta: o Hugo nunca comprou. O que a consulta devolve?
+- Alternativas: A) Hugo Pereira · B) Nenhuma linha · C) Todos os clientes · D) Erro
+- Resposta: **B** (conferido no PostgreSQL 16)
+- Explicação: o `NOT IN` compara o id com cada valor da lista; com um `NULL` nela, a comparação dá "desconhecido" e nenhuma linha passa. Correção: `NOT EXISTS (SELECT 1 FROM pedidos p WHERE p.cliente_id = c.id)` ou `LEFT JOIN ... WHERE p.id IS NULL`, que tratam o `NULL` do jeito certo.
+
+### D28 · Guia 3 · ROW_NUMBER ou RANK
+- Gancho: "O último pedido de cada cliente." Duas funções, dois resultados.
+```sql
+-- A
+ROW_NUMBER() OVER (PARTITION BY cliente_id
+                   ORDER BY data_pedido DESC)
+-- B
+RANK() OVER (PARTITION BY cliente_id
+             ORDER BY data_pedido DESC)
+-- ... WHERE n = 1
+```
+- Pergunta: a Ana fez 2 pedidos no mesmo dia, e esse é o dia mais recente dela. Quantas linhas cada versão devolve para ela?
+- Alternativas: A) 1 e 1 · B) 1 e 2 · C) 2 e 2 · D) 2 e 1
+- Resposta: **B** (conferido no PostgreSQL 16)
+- Explicação: `ROW_NUMBER` não empata: escolhe um dos dois pedidos, sem garantia de qual. `RANK` dá a posição 1 aos dois. Para uma linha por cliente, `ROW_NUMBER` com desempate (`ORDER BY data_pedido DESC, id DESC`); para ver os empates, `RANK`.
+
+### D29 · Guia 4 · O \r que sobrou
+- Gancho: A primeira linha da requisição parece certa. A comparação discorda.
+```csharp
+var req = "GET /hora HTTP/1.1\r\n" +
+          "Host: x\r\n\r\n";
+var partes = req.Split('\n')[0]
+                .Split(' ');
+Console.WriteLine(
+    partes[2] == "HTTP/1.1"); // ?
+```
+- Alternativas: A) True · B) False · C) Exceção · D) Erro de compilação
+- Resposta: **B** (o C# é conferido pelo CI no PR da semana)
+- Explicação: o HTTP separa as linhas com `\r\n`. Quem divide só por `\n` fica com um `\r` invisível no fim de cada linha, e `partes[2]` vale `"HTTP/1.1\r"`. Correção: `req.Split("\r\n")`, como faz o servidor do guia. Cabe no Reels (6 linhas de até 40 caracteres).
 
 ---
 
