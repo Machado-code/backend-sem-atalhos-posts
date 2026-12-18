@@ -53,7 +53,8 @@ em até 30 dias, com o mínimo de trabalho manual.
   (rodízio de formatos: A–D, PR, Parece certo, Qual você usaria?). Quarta: a resposta
   (imagem nas semanas ímpares; Reels "cronômetro do bug" sem voz, com efeitos sonoros,
   nas pares). Sexta: dica (carrossel) ou post de venda. Formatos e
-  rodízio no banco de pautas. Horário revisto em 18/12 com dados reais.
+  rodízio no banco de pautas. Horário revisto em 18/12 com dados reais: mantidos 19h e 8h30
+  (o do Instagram pode mudar quando houver o "Público" do Insights).
 - Amostra grátis: `docs/amostra/dev-raiz-amostra-gratis.pdf` (capa e Guia 1 até a 1.6).
   Instagram: NicoChat (plano grátis, até 200 contatos) ligado ao @sematalhos.dev;
   comentário com "amostra" recebe o link na DM; mensagem nova recebe boas-vindas com
@@ -140,3 +141,11 @@ em até 30 dias, com o mínimo de trabalho manual.
 - 2026-12-14: semana 4 agendada no Buffer (Instagram e LinkedIn): desafio D17 no formato A–D
   na segunda, Reels com a resposta na quarta (Guia 4, link e AMOSTRA no Instagram) e V05,
   último dia do cupom DEVRAIZ, na sexta 18/12.
+- 2026-12-18: análise das 4 primeiras semanas com os números do Buffer. LinkedIn: o desafio de
+  SQL no formato PR (07/12) teve 95,8 mil impressões e 86 comentários; quartas e sextas ficam
+  perto de 60 impressões, sem comentários. Instagram: mediana de 24 contas por post, sem
+  comentários; o Reels foi o formato de maior alcance. Horários mantidos. Pautas novas D26 a
+  D29 (semanas 27 a 30); a D26 (PR, SQL, continuação do D13) foi para a semana 5. Checagem
+  semanal: com mais de um post fora da curva, vale o de maior alcance. Horários da fila do
+  Buffer em 18/12, para comparar depois: Instagram ter 19h17, qua 18h57, qui 10h17; LinkedIn
+  qua 14h36, qui 15h17, sex 15h42.

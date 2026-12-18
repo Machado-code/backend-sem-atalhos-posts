@@ -139,8 +139,9 @@ def resumo(linhas):
             for k, g in sorted(_grupo(ls, chave).items(), key=lambda kv: -_med([_interacao(l) for l in kv[1]])):
                 partes.append(f"{k} {_med([_n(l, 'alcance') for l in g]):g}/{_med([_interacao(l) for l in g]):g} (n={len(g)})")
             saida.append(f"  {nome} (alcance/interação, medianas): " + "; ".join(partes))
-        # post fora da curva (10x a mediana de alcance): o formato e o tema dele já contam
-        for l in ls:
+        # post fora da curva (10x a mediana de alcance): o formato e o tema dele já contam;
+        # com mais de um, vale o de maior alcance (percorre do menor para o maior)
+        for l in sorted(ls, key=lambda l: _n(l, "alcance")):
             if med_alc and _n(l, "alcance") >= 10 * med_alc and l["tipo"] in ("desafio", "resposta", "dica"):
                 if l["tipo"] == "desafio":
                     melhores.setdefault("formato", {})[canal] = l["formato"]
