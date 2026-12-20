@@ -1,0 +1,98 @@
+[
+  {
+    "ficha": "fichas/2026-12/semana-05/seg-D26.yaml",
+    "data": "2026-12-21",
+    "tipo": "desafio",
+    "formato": "pr",
+    "instagram": {
+      "dueAt": "2026-12-21T19:00:00-03:00",
+      "texto": "O PR só queria tirar os cancelados do relatório. Levou o Hugo junto.\n\nLembra do Hugo, do desafio de 07/12? Ele nunca fez um pedido e, depois da correção, aparecia com 0. Agora o PR acrescenta uma linha só: um WHERE para não contar pedido cancelado.\n\nVocê aprovaria? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta.\n\n#sql #backend #dotnet",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/desafio-05.png",
+          "alt": "Desafio da semana #5: \"Você aprovaria esse PR?\" PR #105, \"Relatório ignora pedidos cancelados\". Objetivo: não contar pedido cancelado; o Hugo, que nunca comprou, continua com 0. O diff de SQL: SELECT c.nome, COUNT(p.id) AS pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id; entra a linha WHERE p.status <> 'cancelado'; GROUP BY c.id, c.nome. Abaixo: \"Aprova ou pede mudança? Comenta o porquê.\""
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-21T08:30:00-03:00",
+      "texto": "O PR só queria tirar os cancelados do relatório. Levou o Hugo junto.\n\nHá duas semanas, o desafio aqui foi um relatório de pedidos por cliente em que o Hugo, que nunca comprou, aparecia com 1 pedido. A correção foi trocar COUNT(*) por COUNT(p.id), e ele passou a aparecer com 0.\n\nAgora chegou o pedido seguinte: pedido cancelado não pode entrar na conta. O PR acrescenta uma linha, um WHERE no status, e a consulta roda sem erro. É o tipo de mudança de uma linha que costuma ser aprovada pelo celular, entre uma reunião e outra.\n\nVocê aprovaria esse PR? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta.\n\n#sql #backend #dotnet",
+      "asset": {
+        "imagem": "posts/2026-12/desafio-05.png",
+        "alt": "Desafio da semana #5: \"Você aprovaria esse PR?\" PR #105, \"Relatório ignora pedidos cancelados\". Objetivo: não contar pedido cancelado; o Hugo, que nunca comprou, continua com 0. O diff de SQL: SELECT c.nome, COUNT(p.id) AS pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id; entra a linha WHERE p.status <> 'cancelado'; GROUP BY c.id, c.nome. Abaixo: \"Aprova ou pede mudança? Comenta o porquê.\""
+      }
+    }
+  },
+  {
+    "ficha": "fichas/2026-12/semana-05/qua-D26.yaml",
+    "data": "2026-12-23",
+    "tipo": "resposta",
+    "formato": null,
+    "instagram": {
+      "dueAt": "2026-12-23T19:00:00-03:00",
+      "texto": "Resposta: pede mudança.\n\nO LEFT JOIN cria para o Hugo uma linha com os campos do pedido em NULL. Só que NULL <> 'cancelado' não dá verdadeiro, dá NULL, e o WHERE descarta essa linha. O Hugo some do relatório e o LEFT JOIN, na prática, vira um JOIN comum.\n\nA correção é levar o filtro do pedido para o ON. Ali ele só escolhe quais pedidos entram, sem tirar o cliente, e o Hugo volta com 0.\n\nEsse tipo de detalhe é treinado no Guia 3 do Dev Raiz.\n\n#sql #backend #dotnet",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/resposta-05.png",
+          "alt": "Resposta do desafio #5: pede mudança. Para o Hugo, p.status é NULL, e NULL <> 'cancelado' não dá verdadeiro: o WHERE descarta a linha e ele some do relatório. Abaixo, a consulta corrigida: SELECT c.nome, COUNT(p.id) AS pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.status <> 'cancelado' GROUP BY c.id, c.nome, com a linha do AND destacada e a nota \"o filtro do pedido vai no ON\". Texto final: no WHERE, o filtro roda depois do LEFT JOIN e joga fora a linha com NULL, e o LEFT JOIN vira um JOIN comum; no ON, ele só escolhe quais pedidos entram, e o Hugo volta com 0."
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-23T08:30:00-03:00",
+      "texto": "Resposta do desafio de segunda: eu pediria mudança.\n\nO LEFT JOIN cria para o Hugo uma linha com os campos do pedido em NULL. NULL <> 'cancelado' não dá verdadeiro, dá NULL, e o WHERE só deixa passar o que é verdadeiro. A linha do Hugo é descartada e o LEFT JOIN, na prática, vira um JOIN comum.\n\nA correção é levar o filtro para o ON: LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.status <> 'cancelado'. Ali ele só escolhe quais pedidos entram na junção, sem tirar o cliente, e o Hugo volta com 0. Remendar no WHERE com OR p.status IS NULL parece resolver, mas quem só tem pedidos cancelados continua sumindo.\n\nEsse tipo de detalhe é treinado no Guia 3 do Dev Raiz.\n\n#sql #backend #dotnet",
+      "asset": {
+        "imagem": "posts/2026-12/resposta-05.png",
+        "alt": "Resposta do desafio #5: pede mudança. Para o Hugo, p.status é NULL, e NULL <> 'cancelado' não dá verdadeiro: o WHERE descarta a linha e ele some do relatório. Abaixo, a consulta corrigida: SELECT c.nome, COUNT(p.id) AS pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.status <> 'cancelado' GROUP BY c.id, c.nome, com a linha do AND destacada e a nota \"o filtro do pedido vai no ON\". Texto final: no WHERE, o filtro roda depois do LEFT JOIN e joga fora a linha com NULL, e o LEFT JOIN vira um JOIN comum; no ON, ele só escolhe quais pedidos entram, e o Hugo volta com 0."
+      }
+    }
+  },
+  {
+    "ficha": "fichas/2026-12/semana-05/sex-T09.yaml",
+    "data": "2026-12-25",
+    "tipo": "carrossel",
+    "formato": "passo-a-passo",
+    "instagram": {
+      "dueAt": "2026-12-25T19:00:00-03:00",
+      "texto": "Você escreve a consulta começando pelo SELECT. O banco começa pelo FROM, e o SELECT roda quase no fim.\n\nEssa ordem explica três erros comuns: o apelido que \"não existe\" no WHERE, o COUNT que não pode ir no WHERE e o filtro que apaga as linhas do LEFT JOIN.\n\nArrasta para ver. Salva para usar depois.\n\nQuer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direct.\n\n#sql #backend #dotnet",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/dica-09-1.png",
+          "alt": "Slide 1 de 6: \"A ordem em que o banco lê sua consulta. Você escreve começando pelo SELECT. O banco começa pelo FROM.\" Uma consulta SQL dos 10 clientes ativos com 3 pedidos ou mais, com a ordem de leitura ao lado de cada linha: FROM e JOIN 1, WHERE 2, GROUP BY 3, HAVING 4, SELECT 5, ORDER BY 6 e LIMIT 7."
+        },
+        {
+          "imagem": "posts/2026-12/dica-09-2.png",
+          "alt": "Slide 2 de 6: \"1. FROM e JOIN. O banco começa juntando as tabelas.\" O trecho FROM clientes c JOIN pedidos p ON p.cliente_id = c.id destacado. Antes de qualquer filtro, ele monta as linhas da junção: um cliente com 5 pedidos vira 5 linhas; ainda não existe contagem nem apelido."
+        },
+        {
+          "imagem": "posts/2026-12/dica-09-3.png",
+          "alt": "Slide 3 de 6: \"2. WHERE. Filtra linha por linha, antes de agrupar.\" Três exemplos: WHERE c.ativo funciona; WHERE pedidos >= 3 e WHERE COUNT(p.id) >= 3 dão erro, circulados em vermelho. O apelido pedidos ainda não existe e a contagem ainda não foi feita. Como roda depois do JOIN, um filtro na tabela da direita de um LEFT JOIN descarta as linhas com NULL. Nota: foi isso que tirou o Hugo do relatório na quarta."
+        },
+        {
+          "imagem": "posts/2026-12/dica-09-4.png",
+          "alt": "Slide 4 de 6: \"3 e 4. GROUP BY e HAVING. Agrupa as linhas e filtra os grupos.\" O trecho GROUP BY c.id, c.nome e HAVING COUNT(p.id) >= 3, com o HAVING destacado. Agora cada cliente é uma linha só e a contagem existe; filtro com COUNT, SUM ou AVG vai no HAVING, e o apelido do SELECT ainda não vale ali: repita a expressão."
+        },
+        {
+          "imagem": "posts/2026-12/dica-09-5.png",
+          "alt": "Slide 5 de 6: \"5, 6 e 7. SELECT, ORDER BY e LIMIT. O SELECT vem primeiro no texto, mas roda quase no fim.\" O trecho SELECT c.nome, COUNT(p.id) AS pedidos, ORDER BY pedidos DESC e LIMIT 10, com o ORDER BY destacado. Só aqui as colunas são calculadas e os apelidos nascem; por isso o ORDER BY já enxerga pedidos, e o LIMIT corta por último, depois de ordenar."
+        },
+        {
+          "imagem": "posts/2026-12/dica-09-6.png",
+          "alt": "Slide 6 de 6: \"Em resumo\": 1, FROM e JOIN monta as linhas; 2, WHERE filtra linhas; 3, GROUP BY agrupa; 4, HAVING filtra grupos; 5, SELECT calcula colunas e apelidos; 6, ORDER BY ordena; 7, LIMIT corta. Nota pequena: é a ordem lógica; o otimizador pode executar de outro jeito, mas o resultado é sempre o desta ordem. Salve para usar depois."
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-25T08:30:00-03:00",
+      "texto": "Você escreve uma consulta começando pelo SELECT, mas o banco lê em outra ordem: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY e LIMIT.\n\nEssa ordem explica erros que aparecem toda semana em code review: o apelido do SELECT que \"não existe\" no WHERE, o COUNT que não pode ir no WHERE e o filtro no WHERE que apaga as linhas que o LEFT JOIN tinha criado. Foi o que aconteceu com o Hugo no desafio desta semana.\n\nÉ a ordem lógica: o otimizador pode executar de outro jeito, mas o resultado segue esta sequência. Quando uma consulta me surpreende, eu releio nessa ordem antes de mexer em qualquer coisa.\n\nNo documento, um passo por página.\n\n#sql #backend #dotnet",
+      "asset": {
+        "documento": "posts/2026-12/dica-09.pdf",
+        "titulo": "A ordem em que o banco lê sua consulta",
+        "capa": "posts/2026-12/dica-09-1.png"
+      }
+    }
+  }
+]
