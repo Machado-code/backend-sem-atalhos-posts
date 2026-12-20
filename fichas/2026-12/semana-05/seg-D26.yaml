@@ -1,0 +1,59 @@
+# Segunda 21/12: D26 no formato pr
+# Gerada por `python3 -m gerador esqueleto`; troque todo PREENCHER antes de gerar.
+#
+# ### D26 · Guia 3 · O Hugo sumiu de novo
+# - Gancho: O PR só queria tirar os cancelados do relatório. Levou o Hugo junto.
+# ```sql
+# SELECT c.nome, COUNT(p.id) AS pedidos
+# FROM clientes c
+# LEFT JOIN pedidos p ON p.cliente_id = c.id
+# WHERE p.status <> 'cancelado'
+# GROUP BY c.id, c.nome;
+# ```
+# - Pergunta: o Hugo nunca fez um pedido. O que aparece para ele?
+# - Alternativas: A) 0 · B) 1 · C) Ele some do relatório · D) Erro
+# - Resposta: **C** (conferido no PostgreSQL 16)
+# - Explicação: para o Hugo, `p.status` é `NULL`, e `NULL <> 'cancelado'` não dá verdadeiro: o `WHERE` descarta a linha e o `LEFT JOIN` vira um `JOIN` comum. Correção: o filtro do pedido vai no `ON` (`LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.status <> 'cancelado'`), e o Hugo volta com 0. Continuação do D13 (o desafio de 07/12).
+
+tipo: desafio
+formato: pr
+data: '2026-12-21'
+semana: 5
+numero: 5
+saida: posts/2026-12/desafio-05
+linguagem: sql
+sub: "Objetivo: não contar pedido *cancelado*. O Hugo, que nunca comprou, continua com 0."
+pr_titulo: Relatório ignora pedidos cancelados
+pr_numero: 105
+codigo: |2
+    SELECT c.nome, COUNT(p.id) AS pedidos
+    FROM clientes c
+    LEFT JOIN pedidos p ON p.cliente_id = c.id
+  + WHERE p.status <> 'cancelado'
+    GROUP BY c.id, c.nome;
+csharp: false
+csharp_motivo: conferido no PostgreSQL 16
+alt: >-
+  Desafio da semana #5: "Você aprovaria esse PR?" PR #105, "Relatório ignora pedidos
+  cancelados". Objetivo: não contar pedido cancelado; o Hugo, que nunca comprou, continua
+  com 0. O diff de SQL: SELECT c.nome, COUNT(p.id) AS pedidos FROM clientes c LEFT JOIN
+  pedidos p ON p.cliente_id = c.id; entra a linha WHERE p.status <> 'cancelado'; GROUP BY
+  c.id, c.nome. Abaixo: "Aprova ou pede mudança? Comenta o porquê."
+instagram: |
+  O PR só queria tirar os cancelados do relatório. Levou o Hugo junto.
+
+  Lembra do Hugo, do desafio de 07/12? Ele nunca fez um pedido e, depois da correção, aparecia com 0. Agora o PR acrescenta uma linha só: um WHERE para não contar pedido cancelado.
+
+  Você aprovaria? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta.
+
+  #sql #backend #dotnet
+linkedin: |
+  O PR só queria tirar os cancelados do relatório. Levou o Hugo junto.
+
+  Há duas semanas, o desafio aqui foi um relatório de pedidos por cliente em que o Hugo, que nunca comprou, aparecia com 1 pedido. A correção foi trocar o COUNT(*) pela contagem do id do pedido, e ele passou a aparecer com 0.
+
+  Agora chegou o pedido seguinte: pedido cancelado não pode entrar na conta. O PR acrescenta uma linha, um WHERE no status, e a consulta roda sem erro. É o tipo de mudança de uma linha que costuma ser aprovada pelo celular, entre uma reunião e outra.
+
+  Você aprovaria esse PR? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta.
+
+  #sql #backend #dotnet

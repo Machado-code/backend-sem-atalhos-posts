@@ -128,7 +128,7 @@ de segunda mais próximo que ainda não saiu no último mês, e diz isso no resu
 | 2 | D01 | Parece certo | Reels | V01 | agendado |
 | 3 | D13 | PR | Imagem | V03 | agendado |
 | 4 | D17 | A–D | Reels | V05 | agendado |
-| 5 | D26 | PR | Imagem | T09 · Passo a passo | pendente |
+| 5 | D26 | PR | Imagem | T09 · Passo a passo | agendado |
 | 6 | D20 | Parece certo | Reels | Humor leve | pendente |
 | 7 | D03 | PR | Imagem | T10 · Antes e depois | pendente |
 | 8 | D11 | Qual você usaria? | Reels | V04 | pendente |

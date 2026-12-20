@@ -149,3 +149,8 @@ em até 30 dias, com o mínimo de trabalho manual.
   semanal: com mais de um post fora da curva, vale o de maior alcance. Horários da fila do
   Buffer em 18/12, para comparar depois: Instagram ter 19h17, qua 18h57, qui 10h17; LinkedIn
   qua 14h36, qui 15h17, sex 15h42.
+- 2026-12-20: semana 5 agendada no Buffer (Instagram e LinkedIn): desafio D26 no formato PR na
+  segunda (continuação do D13), resposta em imagem na quarta (filtro do LEFT JOIN no ON, menção
+  leve ao Guia 3) e carrossel T09 (a ordem em que o banco lê a consulta) na sexta 25/12, com
+  AMOSTRA no Instagram. Primeira checagem semanal por código (`pautas/metricas.csv`): sem troca,
+  a semana já era PR + SQL. O Buffer marca "p.id" e "c.id" como link no LinkedIn: evitar nos textos.

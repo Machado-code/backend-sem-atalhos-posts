@@ -1,0 +1,112 @@
+# Sexta 25/12: T09 (passo-a-passo)
+# Gerada por `python3 -m gerador esqueleto`; troque todo PREENCHER antes de gerar.
+#
+# id: T09 | guia: 3 | tema: A ordem em que o banco lê sua consulta | slides: ['FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT']
+
+tipo: carrossel
+formato: passo-a-passo
+data: '2026-12-25'
+semana: 5
+saida: posts/2026-12/dica-09
+slides:
+- titulo: "A ordem em que o banco\nlê sua consulta"
+  sub: "Você escreve começando pelo SELECT. O banco começa pelo FROM."
+  blocos:
+  - rotulo: "Os 10 clientes ativos com 3 pedidos ou mais"
+  - codigo: |
+      SELECT c.nome, COUNT(p.id) AS pedidos  -- 5
+      FROM clientes c                        -- 1
+      JOIN pedidos p ON p.cliente_id = c.id  -- 1
+      WHERE c.ativo                          -- 2
+      GROUP BY c.id, c.nome                  -- 3
+      HAVING COUNT(p.id) >= 3                -- 4
+      ORDER BY pedidos DESC                  -- 6
+      LIMIT 10;                              -- 7
+    colado: true
+  - nota: "O número de cada linha é a ordem em que\no banco lê. Um passo por slide."
+  alt: 'Slide 1 de 6: "A ordem em que o banco lê sua consulta. Você escreve começando pelo SELECT. O banco começa pelo FROM." Uma consulta SQL dos 10 clientes ativos com 3 pedidos ou mais, com a ordem de leitura ao lado de cada linha: FROM e JOIN 1, WHERE 2, GROUP BY 3, HAVING 4, SELECT 5, ORDER BY 6 e LIMIT 7.'
+- num: '1.'
+  titulo: FROM e JOIN
+  sub: O banco começa juntando as tabelas.
+  blocos:
+  - codigo: |
+      FROM clientes c
+      JOIN pedidos p ON p.cliente_id = c.id
+    destacar: [1, 2]
+  - texto:
+    - Antes de qualquer filtro, ele monta as linhas da junção.
+    - Um cliente com 5 pedidos vira *5 linhas*. Ainda não existe contagem nem apelido.
+  alt: 'Slide 2 de 6: "1. FROM e JOIN. O banco começa juntando as tabelas." O trecho FROM clientes c JOIN pedidos p ON p.cliente_id = c.id destacado. Antes de qualquer filtro, ele monta as linhas da junção: um cliente com 5 pedidos vira 5 linhas; ainda não existe contagem nem apelido.'
+- num: '2.'
+  titulo: WHERE
+  sub: Filtra linha por linha, antes de agrupar.
+  blocos:
+  - codigo: |
+      WHERE c.ativo           -- ok
+      WHERE pedidos >= 3      -- erro
+      WHERE COUNT(p.id) >= 3  -- erro
+    destacar: [1]
+    circular: [2, 3]
+  - texto:
+    - O apelido `pedidos` ainda não existe, e a contagem ainda não foi feita.
+    - Como roda depois do JOIN, um filtro aqui na tabela da direita de um `LEFT JOIN` *descarta as linhas com NULL*.
+  - nota: Foi isso que tirou o Hugo do relatório na quarta.
+  alt: 'Slide 3 de 6: "2. WHERE. Filtra linha por linha, antes de agrupar." Três exemplos: WHERE c.ativo funciona; WHERE pedidos >= 3 e WHERE COUNT(p.id) >= 3 dão erro, circulados em vermelho. O apelido pedidos ainda não existe e a contagem ainda não foi feita. Como roda depois do JOIN, um filtro na tabela da direita de um LEFT JOIN descarta as linhas com NULL. Nota: foi isso que tirou o Hugo do relatório na quarta.'
+- num: '3 e 4.'
+  titulo: GROUP BY e HAVING
+  sub: Agrupa as linhas e filtra os grupos.
+  blocos:
+  - codigo: |
+      GROUP BY c.id, c.nome
+      HAVING COUNT(p.id) >= 3
+    destacar: [2]
+  - texto:
+    - "Agora cada cliente é uma linha só, e a contagem existe."
+    - "Filtro com `COUNT`, `SUM` ou `AVG` vai no *HAVING*. O apelido do SELECT ainda não vale aqui: repita a expressão."
+  alt: 'Slide 4 de 6: "3 e 4. GROUP BY e HAVING. Agrupa as linhas e filtra os grupos." O trecho GROUP BY c.id, c.nome e HAVING COUNT(p.id) >= 3, com o HAVING destacado. Agora cada cliente é uma linha só e a contagem existe; filtro com COUNT, SUM ou AVG vai no HAVING, e o apelido do SELECT ainda não vale ali: repita a expressão.'
+- num: '5, 6 e 7.'
+  titulo: SELECT, ORDER BY e LIMIT
+  sub: O SELECT vem primeiro no texto, mas roda quase no fim.
+  blocos:
+  - codigo: |
+      SELECT c.nome, COUNT(p.id) AS pedidos
+      ORDER BY pedidos DESC
+      LIMIT 10;
+    destacar: [2]
+  - texto:
+    - Só aqui as colunas são calculadas e os apelidos nascem.
+    - Por isso o `ORDER BY` já enxerga `pedidos`, e o `LIMIT` corta *por último*, depois de ordenar.
+  alt: 'Slide 5 de 6: "5, 6 e 7. SELECT, ORDER BY e LIMIT. O SELECT vem primeiro no texto, mas roda quase no fim." O trecho SELECT c.nome, COUNT(p.id) AS pedidos, ORDER BY pedidos DESC e LIMIT 10, com o ORDER BY destacado. Só aqui as colunas são calculadas e os apelidos nascem; por isso o ORDER BY já enxerga pedidos, e o LIMIT corta por último, depois de ordenar.'
+- titulo: Em resumo
+  blocos:
+  - tabela:
+    - ["1. FROM e JOIN", "monta as linhas"]
+    - ["2. WHERE", "filtra linhas"]
+    - ["3. GROUP BY", "agrupa"]
+    - ["4. HAVING", "filtra grupos"]
+    - ["5. SELECT", "calcula colunas e apelidos"]
+    - ["6. ORDER BY", "ordena"]
+    - ["7. LIMIT", "corta"]
+  - pequena: "É a ordem lógica. O otimizador pode executar de outro jeito, mas o resultado é sempre o desta ordem."
+  - nota: "Salve para usar depois."
+  alt: 'Slide 6 de 6: "Em resumo": 1, FROM e JOIN monta as linhas; 2, WHERE filtra linhas; 3, GROUP BY agrupa; 4, HAVING filtra grupos; 5, SELECT calcula colunas e apelidos; 6, ORDER BY ordena; 7, LIMIT corta. Nota pequena: é a ordem lógica; o otimizador pode executar de outro jeito, mas o resultado é sempre o desta ordem. Salve para usar depois.'
+instagram: |
+  Você escreve a consulta começando pelo SELECT. O banco começa pelo FROM, e o SELECT roda quase no fim.
+
+  Essa ordem explica três erros comuns: o apelido que "não existe" no WHERE, o COUNT que não pode ir no WHERE e o filtro que apaga as linhas do LEFT JOIN.
+
+  Arrasta para ver. Salva para usar depois.
+
+  Quer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direct.
+
+  #sql #backend #dotnet
+linkedin: |
+  Você escreve uma consulta começando pelo SELECT, mas o banco lê em outra ordem: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY e LIMIT.
+
+  Essa ordem explica erros que aparecem toda semana em code review: o apelido do SELECT que "não existe" no WHERE, o COUNT que não pode ir no WHERE e o filtro no WHERE que apaga as linhas que o LEFT JOIN tinha criado. Foi o que aconteceu com o Hugo no desafio desta semana.
+
+  É a ordem lógica: o otimizador pode executar de outro jeito, mas o resultado segue esta sequência. Quando uma consulta me surpreende, eu releio nessa ordem antes de mexer em qualquer coisa.
+
+  No documento, um passo por página.
+
+  #sql #backend #dotnet
