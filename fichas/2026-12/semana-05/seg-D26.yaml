@@ -50,7 +50,7 @@ instagram: |
 linkedin: |
   O PR só queria tirar os cancelados do relatório. Levou o Hugo junto.
 
-  Há duas semanas, o desafio aqui foi um relatório de pedidos por cliente em que o Hugo, que nunca comprou, aparecia com 1 pedido. A correção foi trocar COUNT(*) por COUNT(p.id), e ele passou a aparecer com 0.
+  Há duas semanas, o desafio aqui foi um relatório de pedidos por cliente em que o Hugo, que nunca comprou, aparecia com 1 pedido. A correção foi trocar o COUNT(*) pela contagem do id do pedido, e ele passou a aparecer com 0.
 
   Agora chegou o pedido seguinte: pedido cancelado não pode entrar na conta. O PR acrescenta uma linha, um WHERE no status, e a consulta roda sem erro. É o tipo de mudança de uma linha que costuma ser aprovada pelo celular, entre uma reunião e outra.
 

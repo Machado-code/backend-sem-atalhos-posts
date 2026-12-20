@@ -24,7 +24,7 @@ Resposta do desafio de segunda: eu pediria mudança.
 
 O LEFT JOIN cria para o Hugo uma linha com os campos do pedido em NULL. NULL <> 'cancelado' não dá verdadeiro, dá NULL, e o WHERE só deixa passar o que é verdadeiro. A linha do Hugo é descartada e o LEFT JOIN, na prática, vira um JOIN comum.
 
-A correção é levar o filtro para o ON: LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.status <> 'cancelado'. Ali ele só escolhe quais pedidos entram na junção, sem tirar o cliente, e o Hugo volta com 0. Remendar no WHERE com OR p.status IS NULL parece resolver, mas quem só tem pedidos cancelados continua sumindo.
+A correção é levar o filtro para o ON do LEFT JOIN, junto da condição da junção: AND p.status <> 'cancelado'. Ali ele só escolhe quais pedidos entram na junção, sem tirar o cliente, e o Hugo volta com 0. Remendar no WHERE com OR p.status IS NULL parece resolver, mas quem só tem pedidos cancelados continua sumindo.
 
 Esse tipo de detalhe é treinado no Guia 3 do Dev Raiz.
 
