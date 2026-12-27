@@ -154,3 +154,9 @@ em até 30 dias, com o mínimo de trabalho manual.
   leve ao Guia 3) e carrossel T09 (a ordem em que o banco lê a consulta) na sexta 25/12, com
   AMOSTRA no Instagram. Primeira checagem semanal por código (`pautas/metricas.csv`): sem troca,
   a semana já era PR + SQL. O Buffer marca "p.id" e "c.id" como link no LinkedIn: evitar nos textos.
+- 2026-12-27: semana 6 agendada no Buffer (Instagram e LinkedIn): desafio D03 no formato PR na
+  segunda, Reels com a resposta na quarta (foreach que cai ao remover da própria lista; correção
+  com cópia no vídeo e RemoveAll no texto; menção leve ao Guia 1; AMOSTRA no Instagram) e Humor
+  leve "Ano novo, código velho" na sexta 01/01. Primeira troca pela checagem semanal: o PR de
+  segunda no LinkedIn seguiu muito à frente (D26: 49 mil de alcance), então o D03 (PR) veio da
+  semana 7 para a 6 e o D20 (Parece certo) foi para a 7.
