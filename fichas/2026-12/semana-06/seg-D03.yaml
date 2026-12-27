@@ -1,0 +1,64 @@
+# Segunda 28/12: D03 no formato pr
+# Gerada por `python3 -m gerador esqueleto`; troque todo PREENCHER antes de gerar.
+#
+# ### D03 · Guia 1, bug 5 · Removendo no meio do caminho
+# - Gancho: Um `foreach`, um `Remove` e um programa que cai.
+# ```csharp
+# var tarefas = new List<string>
+#     { "estudar", "CANCELADA: bar", "treinar" };
+#
+# foreach (var t in tarefas)
+#     if (t.StartsWith("CANCELADA"))
+#         tarefas.Remove(t);
+#
+# Console.WriteLine(string.Join(", ", tarefas));
+# ```
+# - Alternativas: A) estudar, treinar · B) estudar, CANCELADA: bar, treinar · C) Exceção · D) Erro de compilação
+# - Resposta: **C** (`InvalidOperationException: Collection was modified`)
+# - Explicação: não se altera uma lista enquanto o `foreach` percorre ela. Correção: `tarefas.RemoveAll(t => t.StartsWith("CANCELADA"));`.
+
+tipo: desafio
+formato: pr
+data: '2026-12-28'
+semana: 6
+numero: 6
+saida: posts/2026-12/desafio-06
+sub: "Objetivo: tirar da lista as tarefas *canceladas*."
+pr_titulo: Limpa as tarefas canceladas
+pr_numero: 106
+# No diff, "+ " é linha nova e dois espaços são contexto ("|2": recuo de 2 espaços).
+codigo: |2
+    var tarefas = new List<string>
+      { "estudar", "CANCELADA: bar", "treinar" };
+
+  + foreach (var t in tarefas)
+  +     if (t.StartsWith("CANCELADA"))
+  +         tarefas.Remove(t);
+
+    Console.WriteLine(string.Join(", ", tarefas));
+csharp:
+  excecao: InvalidOperationException
+alt: >-
+  Desafio da semana #6: "Você aprovaria esse PR?" PR #106, "Limpa as tarefas canceladas".
+  Objetivo: tirar da lista as tarefas canceladas. O diff em C#: uma lista de tarefas com
+  "estudar", "CANCELADA: bar" e "treinar"; entram as linhas foreach (var t in tarefas),
+  if (t.StartsWith("CANCELADA")) e tarefas.Remove(t); no fim, Console.WriteLine com as
+  tarefas separadas por vírgula. Abaixo: "Aprova ou pede mudança? Comenta o porquê."
+instagram: |
+  Um foreach, um Remove e um programa que cai.
+
+  O PR é pequeno: percorre a lista de tarefas e tira as canceladas. Compila sem nenhum aviso e lê exatamente como a regra foi escrita.
+
+  Você aprovaria? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta, com o cronômetro correndo.
+
+  #dotnet #csharp #backend
+linkedin: |
+  Um foreach, um Remove e um programa que cai.
+
+  O PR tem três linhas: percorre a lista de tarefas e remove as canceladas. Compila sem nenhum aviso, e o código lê exatamente como a regra foi escrita no card: para cada tarefa, se estiver cancelada, tira da lista.
+
+  É o tipo de limpeza que aparece em todo backend: tirar itens inválidos de um carrinho, sessões expiradas de um cache em memória, registros repetidos antes de salvar. Pequeno o bastante para ser aprovado pelo celular, entre uma reunião e outra.
+
+  Você aprovaria esse PR? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta.
+
+  #dotnet #csharp #backend

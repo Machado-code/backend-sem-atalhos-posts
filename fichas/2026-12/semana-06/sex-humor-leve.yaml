@@ -1,0 +1,41 @@
+# Sexta 01/01: humor-leve (humor-leve)
+# Gerada por `python3 -m gerador esqueleto`; troque todo PREENCHER antes de gerar.
+#
+# Quadro Humor leve (banco: situação que todo dev reconhece, legenda curta e uma pergunta).
+# Sai em 01/01: o TODO que atravessa os anos. Sem AMOSTRA (semana com Reels: vai na quarta).
+
+tipo: carrossel
+formato: humor-leve
+data: '2027-01-01'
+semana: 6
+saida: posts/2027-01/humor-06
+slides:
+- titulo: "Ano novo, código velho:"
+  blocos:
+  - codigo: |
+      // TODO: refatorar em 2024
+      // TODO: refatorar em 2025, sem falta
+      // TODO: refatorar em 2026, agora vai
+      public decimal CalcularFrete(Pedido pedido)
+      {
+          // 412 linhas
+      }
+    escuro: true
+    tamanho: 30
+    circular: [3]
+  - destaque: "Meta para 2027:\n*trocar o 2026 por 2027.*"
+  alt: "Título: Ano novo, código velho. Um trecho de C# com três comentários empilhados: TODO: refatorar em 2024; TODO: refatorar em 2025, sem falta; e TODO: refatorar em 2026, agora vai, circulado em vermelho. Logo abaixo, o método CalcularFrete com um comentário dizendo 412 linhas. Embaixo: Meta para 2027: trocar o 2026 por 2027."
+instagram: |
+  Ano novo, código velho. 😅
+
+  Feliz 2027! Qual é o TODO mais antigo que você já encontrou num projeto?
+
+  #dotnet #csharp #backend
+linkedin: |
+  Ano novo, código velho.
+
+  Todo projeto tem aquele TODO que atravessa os anos: nasceu com a melhor das intenções, ganhou uma data, depois outra, e continua lá em cima do método que ninguém quer abrir.
+
+  Feliz 2027. Qual é o TODO mais antigo que você já encontrou num projeto?
+
+  #dotnet #csharp #backend

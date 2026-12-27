@@ -1,0 +1,109 @@
+# Quarta 30/12: resposta do D03 (reels-cronometro)
+# Gerada por `python3 -m gerador esqueleto`; troque todo PREENCHER antes de gerar.
+#
+# ### D03 · Guia 1, bug 5 · Removendo no meio do caminho
+# - Gancho: Um `foreach`, um `Remove` e um programa que cai.
+# ```csharp
+# var tarefas = new List<string>
+#     { "estudar", "CANCELADA: bar", "treinar" };
+#
+# foreach (var t in tarefas)
+#     if (t.StartsWith("CANCELADA"))
+#         tarefas.Remove(t);
+#
+# Console.WriteLine(string.Join(", ", tarefas));
+# ```
+# - Alternativas: A) estudar, treinar · B) estudar, CANCELADA: bar, treinar · C) Exceção · D) Erro de compilação
+# - Resposta: **C** (`InvalidOperationException: Collection was modified`)
+# - Explicação: não se altera uma lista enquanto o `foreach` percorre ela. Correção: `tarefas.RemoveAll(t => t.StartsWith("CANCELADA"));`.
+
+# No Reels, o código do PR de segunda encolhido para 6 x 40 (a lista vira "lista" e a
+# tarefa cancelada vira só "CANCELADA"). O bug é o foreach percorrer a própria lista que o
+# Remove altera; a correção entra antes do ")" e faz o laço percorrer uma cópia (.ToList()).
+# A legenda e os textos citam também o RemoveAll, a correção do banco.
+# Semana 6: menção leve ao Guia 1. AMOSTRA no Instagram de quarta (semana com Reels):
+# tela final do modelo e legenda.
+
+tipo: reels-cronometro
+data: '2026-12-30'
+semana: 6
+saida: posts/2026-12/resposta-06
+titulo: "Um foreach,\num Remove."
+origem: "PR #106"
+codigo: |-
+  var lista = new List<string>
+    { "estudar", "CANCELADA", "treinar" };
+  foreach (var t in lista[[)]]
+    if (t.StartsWith("CANCELADA"))
+      lista.Remove(t);
+  Console.Write(string.Join(", ", lista));
+correcao: ".ToList()"
+saida_errada: "System.*InvalidOperationException*"
+saida_certa: "*estudar, treinar*"
+watch: "lista.Count → *2*"
+legendas:
+- "O PR de segunda. Compila e parece *certo*."
+- "Rodou e caiu no meio do *foreach*."
+- "Breakpoint: a lista já tem *2* itens. Eram 3."
+- "Mudou a lista no meio do laço: o foreach *para tudo*."
+- "Percorre uma *cópia*. Agora vai até o fim."
+# O código errado lança a exceção; o corrigido imprime as duas tarefas.
+csharp:
+- nome: código do Reels
+  programa: |
+    var lista = new List<string>
+      { "estudar", "CANCELADA", "treinar" };
+    foreach (var t in lista)
+      if (t.StartsWith("CANCELADA"))
+        lista.Remove(t);
+    Console.Write(string.Join(", ", lista));
+  excecao: InvalidOperationException
+- nome: código corrigido
+  programa: |
+    var lista = new List<string>
+      { "estudar", "CANCELADA", "treinar" };
+    foreach (var t in lista.ToList())
+      if (t.StartsWith("CANCELADA"))
+        lista.Remove(t);
+    Console.Write(string.Join(", ", lista));
+  saida: "estudar, treinar"
+- nome: correção do texto (RemoveAll)
+  programa: |
+    var tarefas = new List<string>
+      { "estudar", "CANCELADA: bar", "treinar" };
+    tarefas.RemoveAll(t => t.StartsWith("CANCELADA"));
+    Console.WriteLine(string.Join(", ", tarefas));
+  saida: "estudar, treinar"
+alt: >-
+  Reels de 25 segundos, sem voz. Título: "Um foreach, um Remove." e um cronômetro correndo.
+  O código C# monta uma lista com "estudar", "CANCELADA" e "treinar", percorre a lista com
+  foreach e remove a tarefa cancelada dentro do próprio laço. Ao rodar, cai com
+  System.InvalidOperationException. Um breakpoint mostra que a lista já tem 2 itens no meio
+  do laço. A correção faz o foreach percorrer uma cópia, com .ToList(), e a saída passa a
+  ser "estudar, treinar".
+instagram: |
+  Achou antes do cronômetro?
+
+  Resposta de segunda: eu pediria mudança. O programa cai com InvalidOperationException: "Collection was modified".
+
+  O foreach não aceita que a lista mude enquanto ele percorre. O Remove funciona, mas no passo seguinte o laço percebe a mudança e para tudo.
+
+  A correção mais limpa troca o laço inteiro por uma linha: tarefas.RemoveAll(t => t.StartsWith("CANCELADA")). Percorrer uma cópia, com ToList(), também resolve.
+
+  Esse tipo de detalhe é treinado no Guia 1 do Dev Raiz.
+
+  Quer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direct.
+
+  #dotnet #csharp #backend
+linkedin: |
+  A resposta do desafio de segunda, em 25 segundos: eu pediria mudança.
+
+  O programa cai com InvalidOperationException, "Collection was modified". O foreach usa um enumerador que guarda a versão da lista; o Remove funciona e muda essa versão, e no passo seguinte o enumerador percebe e para tudo. Se o teste local não tiver nenhuma tarefa cancelada, o erro nem aparece; ele estoura com os dados de produção.
+
+  O caminho sem IA é o de sempre: rodar, ler a exceção inteira, pôr um breakpoint no laço e olhar a lista antes de mudar qualquer linha. A correção mais limpa troca o laço por uma linha, tarefas.RemoveAll(t => t.StartsWith("CANCELADA")). Percorrer uma cópia, com ToList(), também resolve.
+
+  Esse tipo de detalhe é treinado no Guia 1 do Dev Raiz.
+
+  Quanto tempo você levou para achar?
+
+  #dotnet #csharp #backend
