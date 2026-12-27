@@ -129,7 +129,7 @@ de segunda mais próximo que ainda não saiu no último mês, e diz isso no resu
 | 3 | D13 | PR | Imagem | V03 | agendado |
 | 4 | D17 | A–D | Reels | V05 | agendado |
 | 5 | D26 | PR | Imagem | T09 · Passo a passo | agendado |
-| 6 | D03 | PR | Reels | Humor leve | rascunho |
+| 6 | D03 | PR | Reels | Humor leve | agendado |
 | 7 | D20 | Parece certo | Imagem | T10 · Antes e depois | pendente |
 | 8 | D11 | Qual você usaria? | Reels | V04 | pendente |
 | 9 | D05 | A–D | Imagem | T12 · Anatomia | pendente |
