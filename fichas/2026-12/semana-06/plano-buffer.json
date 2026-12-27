@@ -1,0 +1,75 @@
+[
+  {
+    "ficha": "fichas/2026-12/semana-06/seg-D03.yaml",
+    "data": "2026-12-28",
+    "tipo": "desafio",
+    "formato": "pr",
+    "instagram": {
+      "dueAt": "2026-12-28T19:00:00-03:00",
+      "texto": "Um foreach, um Remove e um programa que cai.\n\nO PR é pequeno: percorre a lista de tarefas e tira as canceladas. Compila sem nenhum aviso e lê exatamente como a regra foi escrita.\n\nVocê aprovaria? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta, com o cronômetro correndo.\n\n#dotnet #csharp #backend",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2026-12/desafio-06.png",
+          "alt": "Desafio da semana #6: \"Você aprovaria esse PR?\" PR #106, \"Limpa as tarefas canceladas\". Objetivo: tirar da lista as tarefas canceladas. O diff em C#: uma lista de tarefas com \"estudar\", \"CANCELADA: bar\" e \"treinar\"; entram as linhas foreach (var t in tarefas), if (t.StartsWith(\"CANCELADA\")) e tarefas.Remove(t); no fim, Console.WriteLine com as tarefas separadas por vírgula. Abaixo: \"Aprova ou pede mudança? Comenta o porquê.\""
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-28T08:30:00-03:00",
+      "texto": "Um foreach, um Remove e um programa que cai.\n\nO PR tem três linhas: percorre a lista de tarefas e remove as canceladas. Compila sem nenhum aviso, e o código lê exatamente como a regra foi escrita no card: para cada tarefa, se estiver cancelada, tira da lista.\n\nÉ o tipo de limpeza que aparece em todo backend: tirar itens inválidos de um carrinho, sessões expiradas de um cache em memória, registros repetidos antes de salvar. Pequeno o bastante para ser aprovado pelo celular, entre uma reunião e outra.\n\nVocê aprovaria esse PR? Aprova ou pede mudança, e comenta o porquê. A resposta sai na quarta.\n\n#dotnet #csharp #backend",
+      "asset": {
+        "imagem": "posts/2026-12/desafio-06.png",
+        "alt": "Desafio da semana #6: \"Você aprovaria esse PR?\" PR #106, \"Limpa as tarefas canceladas\". Objetivo: tirar da lista as tarefas canceladas. O diff em C#: uma lista de tarefas com \"estudar\", \"CANCELADA: bar\" e \"treinar\"; entram as linhas foreach (var t in tarefas), if (t.StartsWith(\"CANCELADA\")) e tarefas.Remove(t); no fim, Console.WriteLine com as tarefas separadas por vírgula. Abaixo: \"Aprova ou pede mudança? Comenta o porquê.\""
+      }
+    }
+  },
+  {
+    "ficha": "fichas/2026-12/semana-06/qua-D03.yaml",
+    "data": "2026-12-30",
+    "tipo": "reels-cronometro",
+    "formato": null,
+    "instagram": {
+      "dueAt": "2026-12-30T19:00:00-03:00",
+      "texto": "Achou antes do cronômetro?\n\nResposta de segunda: eu pediria mudança. O programa cai com InvalidOperationException: \"Collection was modified\".\n\nO foreach não aceita que a lista mude enquanto ele percorre. O Remove funciona, mas no passo seguinte o laço percebe a mudança e para tudo.\n\nA correção mais limpa troca o laço inteiro por uma linha: tarefas.RemoveAll(t => t.StartsWith(\"CANCELADA\")). Percorrer uma cópia, com ToList(), também resolve.\n\nEsse tipo de detalhe é treinado no Guia 1 do Dev Raiz.\n\nQuer as primeiras páginas do Dev Raiz? Comente AMOSTRA que eu te mando no direct.\n\n#dotnet #csharp #backend",
+      "tipo": "reel",
+      "assets": [
+        {
+          "video": "posts/2026-12/resposta-06.mp4"
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2026-12-30T08:30:00-03:00",
+      "texto": "A resposta do desafio de segunda, em 25 segundos: eu pediria mudança.\n\nO programa cai com InvalidOperationException, \"Collection was modified\". O foreach usa um enumerador que guarda a versão da lista; o Remove funciona e muda essa versão, e no passo seguinte o enumerador percebe e para tudo. Se o teste local não tiver nenhuma tarefa cancelada, o erro nem aparece; ele estoura com os dados de produção.\n\nO caminho sem IA é o de sempre: rodar, ler a exceção inteira, pôr um breakpoint no laço e olhar a lista antes de mudar qualquer linha. A correção mais limpa troca o laço por uma linha, tarefas.RemoveAll(t => t.StartsWith(\"CANCELADA\")). Percorrer uma cópia, com ToList(), também resolve.\n\nEsse tipo de detalhe é treinado no Guia 1 do Dev Raiz.\n\nQuanto tempo você levou para achar?\n\n#dotnet #csharp #backend",
+      "asset": {
+        "video": "posts/2026-12/resposta-06-linkedin.mp4"
+      }
+    }
+  },
+  {
+    "ficha": "fichas/2026-12/semana-06/sex-humor-leve.yaml",
+    "data": "2027-01-01",
+    "tipo": "carrossel",
+    "formato": "humor-leve",
+    "instagram": {
+      "dueAt": "2027-01-01T19:00:00-03:00",
+      "texto": "Ano novo, código velho. 😅\n\nFeliz 2027! Qual é o TODO mais antigo que você já encontrou num projeto?\n\n#dotnet #csharp #backend",
+      "tipo": "post",
+      "assets": [
+        {
+          "imagem": "posts/2027-01/humor-06.png",
+          "alt": "Título: Ano novo, código velho. Um trecho de C# com três comentários empilhados: TODO: refatorar em 2024; TODO: refatorar em 2025, sem falta; e TODO: refatorar em 2026, agora vai, circulado em vermelho. Logo abaixo, o método CalcularFrete com um comentário dizendo 412 linhas. Embaixo: Meta para 2027: trocar o 2026 por 2027."
+        }
+      ]
+    },
+    "linkedin": {
+      "dueAt": "2027-01-01T08:30:00-03:00",
+      "texto": "Ano novo, código velho.\n\nTodo projeto tem aquele TODO que atravessa os anos: nasceu com a melhor das intenções, ganhou uma data, depois outra, e continua lá em cima do método que ninguém quer abrir.\n\nFeliz 2027. Qual é o TODO mais antigo que você já encontrou num projeto?\n\n#dotnet #csharp #backend",
+      "asset": {
+        "imagem": "posts/2027-01/humor-06.png",
+        "alt": "Título: Ano novo, código velho. Um trecho de C# com três comentários empilhados: TODO: refatorar em 2024; TODO: refatorar em 2025, sem falta; e TODO: refatorar em 2026, agora vai, circulado em vermelho. Logo abaixo, o método CalcularFrete com um comentário dizendo 412 linhas. Embaixo: Meta para 2027: trocar o 2026 por 2027."
+      }
+    }
+  }
+]
